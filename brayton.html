@@ -486,7 +486,8 @@ const S={
  ug:['Lisans','Undergraduate'],gr:['Lisansüstü','Graduate'],
  right:['Doğru!','Correct!'],wrong:['Doğru cevap işaretlendi.','The correct answer is marked.'],next:['Devam','Continue'],
  gateRetry:['Kapı kapalı kaldı. Yeni bir soruyla tekrar dene.','The gate stays shut. Try again with a new question.'],
- robotSays:['Bir soru buldum!','I found a question!'],
+ robotSays:['Bir soru buldum!','I found a question!'],coreSays:['Çekirdeğe dokun!','Touch the core!'],touch:['DOKUN','TOUCH'],
+ bossHint:['Saldırılardan kaç. Parlayan "?" çekirdeği yere inince yanına yürü ve dokun, soruyu doğru yanıtla: her doğru cevap boss\'a bir darbe. 5 darbe yeter.','Dodge the attacks. When the glowing "?" core lands, walk into it and answer correctly: each right answer hits the boss. Five hits win.'],
  done:['Bölüm tamamlandı!','Level complete!'],fail:['Gemi bekliyor…','The ship is waiting…'],failB:['Canların bitti. Tekrar dene!','You ran out of hearts. Try again!'],
  nextLv:['Sonraki bölüm','Next level'],retry:['Tekrar oyna','Play again'],menu:['Menü','Menu'],
  score:['Puan','Score'],blades:['Türbin kanadı','Turbine blades'],correct:['Doğru cevap','Correct answers'],hearts:['Kalan can','Hearts left'],bonus:['Bölüm bonusu','Level bonus'],best:['En iyi','Best'],total:['Toplam (bölüm en iyileri)','Total (best per level)'],
@@ -754,7 +755,7 @@ function updRun(L){
  L.ufos=L.ufos.filter(u=>u.dead<30);
  updEshots(L,P);
  // robot question
- if(L.robotQ&&!L.robotQ.done&&P.x>L.robotQ.x){L.robotQ.done=true;ROBO.say=120;setTimeout(()=>{if(G.state==='play'&&!QS.open)askQ('robot',false,()=>{});else if(G.state==='play'){const iv=setInterval(()=>{if(!QS.open&&G.state==='play'){clearInterval(iv);askQ('robot',false,()=>{})}},300)}},700)}
+ if(L.robotQ&&!L.robotQ.done&&P.x>L.robotQ.x){L.robotQ.done=true;ROBO.say=120;ROBO.msg='robotSays';setTimeout(()=>{if(G.state==='play'&&!QS.open)askQ('robot',false,()=>{});else if(G.state==='play'){const iv=setInterval(()=>{if(!QS.open&&G.state==='play'){clearInterval(iv);askQ('robot',false,()=>{})}},300)}},700)}
  // meteors
  meteors(L,true);
  // gate
@@ -833,7 +834,7 @@ function updBoss(L){
    else if(type==='flash'){const low=Math.random()<.6;L.shots.push({k:'fire',x:B.x-40,y:low?288:250,vx:-(2.8+lvlAgg*.3),r:8})}
    else{L.shots.push({k:'drop',x:B.x+MR(-30,30),y:B.y+30,vx:0,vy:2.2+lvlAgg*.2,r:6})}}
   if(type==='surge'&&B.t%360===200){L.windT=90}
-  if(B.pt<=0){B.phase='core';B.core={x:MR(70,380),y:250,t:0}}}
+  if(B.pt<=0){B.phase='core';B.core={x:MR(70,360),y:284,t:0};ROBO.say=110;ROBO.msg='coreSays'}}
  else if(B.phase==='core'){B.core.t++;if(hit(P,{x:B.core.x-12,y:B.core.y-12,w:24,h:24})){B.phase='q';B.core=null;
    askQ('core',B.hp===1&&LV[G.li].w>0,ok=>{if(ok){B.hp--;B.flash=30;G.shake=8;SFX.boom();burst(B.x,B.y,'#ffb347',20,3.5);if(B.hp<=0){B.dead=1;L.shots=[];return}}B.phase='dodge';B.pt=ok?Math.max(200,320-lvlAgg*20):220})}}
  if(L.windT>0){L.windT--;L.wind=-.16}else L.wind=0;
@@ -974,7 +975,7 @@ function drawRobot(x,y,say,fly){
  poly([0,-2,1,-2,1,-7,0,-7],'#c9d1e0');cx.fillStyle=G.t%40<20?'#ffb347':'#e8553d';cx.fillRect(-1,-9,3,3);
  poly([-3,15,3,15,2,18,-2,18],'#5a6480');
  cx.restore();
- if(say>0){cx.fillStyle='rgba(246,238,220,.95)';cx.font='bold 11px system-ui';const t=tx('robotSays');const w=cx.measureText(t).width+14;cx.beginPath();cx.roundRect?cx.roundRect(x-w/2,y-34,w,18,6):cx.rect(x-w/2,y-34,w,18);cx.fill();poly([x-4,y-16,x+4,y-16,x,y-11],'rgba(246,238,220,.95)');cx.fillStyle='#1a1530';cx.textAlign='center';cx.fillText(t,x,y-21)}
+ if(say>0){cx.fillStyle='rgba(246,238,220,.95)';cx.font='bold 11px system-ui';const t=tx(ROBO.msg||'robotSays');const w=cx.measureText(t).width+14;cx.beginPath();cx.roundRect?cx.roundRect(x-w/2,y-34,w,18,6):cx.rect(x-w/2,y-34,w,18);cx.fill();poly([x-4,y-16,x+4,y-16,x,y-11],'rgba(246,238,220,.95)');cx.fillStyle='#1a1530';cx.textAlign='center';cx.fillText(t,x,y-21)}
  else if(ROBO&&ROBO.say2>0){cx.fillStyle='#4fd1c5';cx.font='bold 10px system-ui';cx.textAlign='center';cx.fillText('ZAP!',x,y-14-(40-ROBO.say2)*.3)}}
 function drawEnemy(g,camX){if(g.k==='bug')return drawBug(g,camX);const x=g.x-camX,y=g.y;if(x<-40||x>W+40)return;if(g.dead)cx.globalAlpha=Math.max(0,1-g.dead/25);
  const st=Math.sin(G.t*.25+g.x)*2;
@@ -1083,6 +1084,8 @@ function draw(){
   for(const k of L.warn)drawWarn(k,camX);
   if(L.boss){if(!L.boss.dead||L.boss.dead<110)drawBoss(L.boss);for(const s of L.shots)drawShot(s);
    const C=L.boss.core;if(C){const p=1+.15*Math.sin(G.t*.2);cx.fillStyle='rgba(79,209,197,.3)';cx.beginPath();cx.arc(C.x,C.y,16*p,0,6.283);cx.fill();poly([C.x,C.y-11,C.x+10,C.y,C.x,C.y+11,C.x-10,C.y],'#4fd1c5');cx.fillStyle='#1a1530';cx.font='bold 12px system-ui';cx.textAlign='center';cx.fillText('?',C.x,C.y+4)}
+   if(C){const ay=C.y-30+Math.sin(G.t*.2)*4;poly([C.x-6,ay,C.x+6,ay,C.x,ay+8],'#ffb347');cx.fillStyle='#ffb347';cx.font='bold 10px system-ui';cx.textAlign='center';cx.fillText(tx('touch'),C.x,ay-4)}
+   if(L.boss.t<300&&!L.boss.dead){const a=Math.min(1,(300-L.boss.t)/40);cx.globalAlpha=a;cx.fillStyle='rgba(14,12,32,.78)';cx.fillRect(40,64,W-80,38);cx.fillStyle='#f6eedc';cx.font='bold 11px system-ui';cx.textAlign='center';const s=tx('bossHint'),mid=s.indexOf(' ',s.length/2);cx.fillText(s.slice(0,mid),W/2,79);cx.fillText(s.slice(mid+1),W/2,94);cx.globalAlpha=1}
    if(L.wind){cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.5;for(let i=0;i<10;i++){const yy=(i*31+G.t*2)%120+170,xx=(W-((G.t*7+i*67)%W));cx.beginPath();cx.moveTo(xx,yy);cx.lineTo(xx+26,yy);cx.stroke()}}}
   drawRobot(ROBO.x-camX+8,ROBO.y,ROBO.say);
   drawAstro(P.x-camX,P.y,P.face,P.anim,P.jet,P.inv);
