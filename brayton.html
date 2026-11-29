@@ -2281,7 +2281,7 @@ function openLevels(){hideAll();document.getElementById('lvH').textContent=tx('l
  document.getElementById('lvBack').textContent=tx('back');document.getElementById('lvH').textContent=tx('levels')+' · '+tx('assembly')+': '+assemblyTotal()+' '+tx('partsWord');show('levels',true)}
 function openInfo(h,body){hideAll();document.getElementById('iH').textContent=h;document.getElementById('iBody').innerHTML=body;document.getElementById('iBack').textContent=tx('back');show('info',true)}
 // Çevrim içi skor tablosu: Google Apps Script web uygulaması adresi buraya yazılır. Boşken skorlar yalnızca cihazda tutulur.
-const BR_API='';
+const BR_API='https://script.google.com/macros/s/AKfycby3uMopdPbjtfj1e-HK5mdSVp5X8iT3xTBA8KqddDiFmirGvGRu4QSPIVjnBr46WK1D/exec';
 function devToken(){let t='';try{t=localStorage.getItem('braytonRun.token')||''}catch(e){}
  if(!t){const a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);t=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('braytonRun.token',t)}catch(e){}}return t}
 async function getBoard(){if(!BR_API)return{rows:loadBoard(),online:false};try{const r=await fetch(BR_API+'?t='+Date.now());const j=await r.json();return{rows:j.top||[],online:true}}catch(e){return{rows:loadBoard(),online:false}}}
