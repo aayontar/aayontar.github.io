@@ -62,6 +62,7 @@ input[type=text]{font:inherit;padding:9px 12px;border-radius:10px;border:1px sol
 .jw ol{margin:0 0 0 24px;padding:0;columns:2;column-gap:26px;font-size:13.5px;line-height:1.55}.jw li{break-inside:avoid}.jw .tg{font-size:11px;padding:0 6px;border-radius:99px;background:#2d2856;color:var(--te);margin-left:4px}.jw .tg.b{color:#ff9a7a}
 @media (max-width:560px){.jw ol{columns:1}}
 .hc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:#2a2552;border:2px solid var(--line);border-radius:12px;color:var(--ink)}.hc:hover{border-color:var(--or)}.hc canvas{width:96px;height:96px;image-rendering:auto}
+@media (max-height:460px){.panel{padding:12px 16px}#qText{font-size:15px;margin:6px 0 8px}.ans{padding:7px 12px;margin:4px 0;font-size:14px}#qbox .btns{margin-top:6px}#qHint{padding:6px 12px;font-size:13px}.tag{font-size:11px}}
 .kbd{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;background:#14122b;font-size:12px}
 </style>
 </head>
@@ -1017,6 +1018,339 @@ a:[["Korozyona ve SO2 emisyonuna yol açar","It causes corrosion and SO2 emissio
 e:["Biyogaz ayrıca nem ve siloksan içerebilir; siloksanlar yanınca sert silika birikintileri bırakır.","Biogas can also contain moisture and siloxanes; siloxanes leave hard silica deposits when burned."]}
 );
 
+// Şık uzunluğu dengeleme: doğru cevap kısaltıldı, çeldiriciler aynı ayrıntı düzeyinde ve inandırıcı yazıldı (doğru cevap hâlâ a[0]).
+const FIX={
+3:[["Gazı sıkıştırmak sıvıyı pompalamaktan çok daha fazla iş ister","Compressing a gas takes far more work than pumping a liquid"],["Türbinler buhar türbinlerinden daha düşük verimle çalışır","Gas turbines expand with lower efficiency than steam turbines"],["Yanma odasında basınç arttığı için ek iş gerekir","Pressure rises in the combustor, demanding extra work"],["Gaz türbinleri daha düşük devirde döndüğü için","Gas turbines run at lower shaft speeds"]],
+6:[["Türbin çıkışı kompresör çıkışından sıcaksa","When turbine exit is hotter than compressor exit"],["Her basınç oranında eşit derecede fayda sağlar","It helps equally at every pressure ratio"],["Yalnızca çok yüksek basınç oranlarında işe yarar","It only helps at very high pressure ratios"],["Kompresör çıkışı türbin çıkışından sıcaksa","When compressor exit is hotter than turbine exit"]],
+7:[["Net iş artar, verim genellikle düşer","Net work rises, efficiency usually falls"],["Net iş de verim de birlikte düşer","Both net work and efficiency fall"],["Net iş değişmez, verim belirgin artar","Net work is unchanged, efficiency rises clearly"],["Net iş azalır, verim genellikle artar","Net work falls, efficiency usually rises"]],
+9:[["Azalır; yoğunluk ve debi düşer","It falls; density and flow drop"],["Artar; sıcak hava daha çok enerji taşır","It rises; hot air carries more energy"],["Değişmez; yalnızca egzoz sıcaklığı artar","Unchanged; only exhaust temperature rises"],["Artar; kompresör işi azalır","It rises; compressor work falls"]],
+14:[["Yanma odasında","In the combustor"],["Kompresör kademelerinde","In the compressor stages"],["Türbin kademelerinde","In the turbine stages"],["Egzoz difüzöründe","In the exhaust diffuser"]],
+16:[["Düşük debide akışın tüm sistemde salınıp geri dönmesi","Flow oscillating and reversing through the system at low flow"],["Yüksek debide akışın bir kesitte ses hızına ulaşması","Flow reaching sonic speed in a passage at high flow"],["Kanat uçlarında sürekli küçük sızıntı akışı oluşması","A steady small leakage flow over the blade tips"],["Yanma odasında alevin akışla sürüklenip sönmesi","The flame being blown out in the combustor"]],
+17:[["Çevre boyunca dönen yerel ayrılma hücreleri","Local stall cells travelling around the annulus"],["Tüm kompresörde akışın aynı anda geri dönmesi","Flow reversing through the whole compressor at once"],["Rotorun kritik hızında oluşan eğilme titreşimi","Bending vibration at the rotor's critical speed"],["Türbin kanatlarının emme yüzünde akış ayrılması","Flow separation on the suction side of turbine blades"]],
+18:[["Değişken giriş kanatları ve tahliye valfleri","Variable inlet vanes and bleed valves"],["Daha büyük bir jeneratör ve dişli kutusu","A larger generator and gearbox"],["Yakıtı ön ısıtma ve yakıt filtreleri","Fuel preheating and fuel filters"],["Türbin kanatlarına ısıl bariyer kaplama","Thermal barrier coating on turbine blades"]],
+19:[["Ters basınç gradyanı kademe yükünü sınırlar","The adverse pressure gradient limits stage loading"],["Kompresör kanatları daha ucuz olduğu için çok kullanılır","Compressor blades are cheap, so many are used"],["Türbinde akış hızı çok daha düşük olduğu için","Flow velocity in the turbine is much lower"],["Kompresörde sıcaklık daha yüksek olduğu için","The compressor runs at higher temperature"]],
+21:[["Statik entalpi değişiminin rotordaki payını","The rotor's share of static enthalpy change"],["Rotor ve stator kanat sayılarının oranını","The ratio of rotor to stator blade counts"],["Kademenin toplam basınç oranını","The stage total pressure ratio"],["Kanat uç hızının ses hızına oranını","Blade tip speed over the speed of sound"]],
+22:[["Kademe başına yüksek basınç oranı, kompakt yapı","High pressure ratio per stage, compact build"],["Çok büyük debilerde daha küçük ön alan","Smaller frontal area at very large flows"],["Her çalışma noktasında daha yüksek verim","Higher efficiency at every operating point"],["Hiçbir koşulda surge yaşamaması","It never surges under any condition"]],
+23:[["Bir kesitte akışın ses hızına ulaşması","Flow reaching sonic speed in a passage"],["Giriş filtresinin tozla tıkanması","The inlet filter clogging with dust"],["Düşük debide akışın geri dönmesi","Flow reversing at low flow"],["Rotorun yatakta sıkışıp durması","The rotor seizing in its bearing"]],
+24:[["Her mil kendi uygun devrinde döner","Each spool turns at its own best speed"],["Yağlama sistemine gerek kalmaz","No lubrication system is needed"],["Yanma odası daha küçük yapılabilir","The combustor can be made smaller"],["Egzoz sıcaklığı yükselir ve güç artar","Exhaust temperature rises and power grows"]],
+25:[["Basınç oranı – düzeltilmiş debi, devir eğrileriyle","Pressure ratio vs corrected flow, with speed lines"],["Sıcaklık – entropi, sabit basınç eğrileriyle","Temperature vs entropy, with pressure lines"],["Güç – zaman, yük basamaklarıyla","Power vs time, with load steps"],["Verim – yakıt türü, emisyon eğrileriyle","Efficiency vs fuel type, with emission lines"]],
+26:[["Farklı giriş koşullarını tek haritada toplamak için","To bring different inlet conditions onto one map"],["Yakıt debisini doğrudan ölçmek için","To measure fuel flow directly"],["Egzoz emisyonlarını O2'ye düzeltmek için","To correct exhaust emissions to O2"],["Jeneratör frekansını ayarlamak için","To set the generator frequency"]],
+27:[["Debi ve verim düşer; yıkanır","Flow and efficiency drop; it is washed"],["Güç artar; müdahale gerekmez","Power rises; no action is needed"],["Yalnızca gürültü artar; susturucu eklenir","Only noise rises; a silencer is added"],["Kanatlar incelir; kaplama yapılır","Blades thin out; they are coated"]],
+28:[["Merkezkaç gerilme ve göreli Mach sayısı","Centrifugal stress and relative Mach number"],["Yakıt türü ve egzoz sıcaklığı","Fuel type and exhaust temperature"],["Jeneratör boyutu ve şebeke frekansı","Generator size and grid frequency"],["Yağ viskozitesi ve filtre boyutu","Oil viscosity and filter size"]],
+30:[["Girdabın oluşturduğu geri dolaşım bölgesiyle","With a swirl-induced recirculation zone"],["Sürekli çalışan yüksek enerjili kıvılcımla","With a continuously firing high-energy spark"],["Yakıtı soğutup alev hızını düşürerek","By cooling the fuel to slow the flame"],["Hava debisini kısıp akışı durdurarak","By throttling air until flow stops"]],
+31:[["Türbin giriş sıcaklığı malzemeyle sınırlıdır","Turbine inlet temperature is limited by materials"],["Hava ücretsiz olduğu için yakıttan tasarruf edilir","Air is free, so it saves fuel"],["Fazla hava alev hızını artırıp alevi kısaltır","Excess air speeds up and shortens the flame"],["Kompresörü surge'den korumak gerekir","The compressor must be kept from surge"]],
+33:[["Kimyasal süre kalma süresini aşar (Da küçülür)","Chemical time exceeds residence time (Da small)"],["Kalma süresi kimyasal süreyi aşar (Da büyür)","Residence time exceeds chemical time (Da large)"],["Reynolds sayısı laminer sınıra düşer","Reynolds number falls to the laminar limit"],["Akış Mach sayısı 1'e ulaşır","Flow Mach number reaches 1"]],
+34:[["Alevin akışa karşı ön karıştırıcıya ilerlemesi","The flame moving upstream into the premixer"],["Alevin akışla sürüklenip sönmesi","The flame being blown downstream and out"],["Alevin türbin içinde yeniden tutuşması","The flame re-igniting inside the turbine"],["Kompresörde akışın geri dönmesi","Flow reversing in the compressor"]],
+35:[["Birkaç kat yüksek; geri tepme riski artar","Several times higher; flashback risk rises"],["Çok daha düşük; sönme riski artar","Much lower; blowout risk rises"],["Hemen hemen aynı; bir fark yaratmaz","About the same; it makes no difference"],["Yarısı kadar; emisyonlar azalır","About half; emissions fall"]],
+36:[["Yakıtların aynı brülörde birbirinin yerini tutmasını","Whether fuels can replace each other in a burner"],["Kompresörün izentropik verimini","The compressor's isentropic efficiency"],["Türbin kanatlarının sürünme ömrünü","The creep life of turbine blades"],["Egzoz gazının çiy noktasını","The dew point of the exhaust gas"]],
+37:[["Karışma ve astar soğutması için gereklidir","It is needed for mixing and liner cooling"],["Kompresörü yavaşlatıp surge'ü önlemek için","To slow the compressor and prevent surge"],["Egzoz sıcaklığını artırmak için","To raise exhaust temperature"],["Yakıt pompasının yükünü azaltmak için","To reduce the fuel pump load"]],
+38:[["Hızı düşürüp basıncı geri kazanmak","Slowing the flow and recovering pressure"],["Yakıtı buharlaştırıp karıştırmak","Vaporizing and mixing the fuel"],["Havayı soğutup yoğunluğunu artırmak","Cooling the air to raise its density"],["Akışı hızlandırıp türbine yönlendirmek","Speeding the flow toward the turbine"]],
+39:[["Stokiyometrik sıcak bölgeleri atlayarak NOx'i azaltmak","Cutting NOx by skipping stoichiometric hot zones"],["Daha çok is üretip ışınımı artırmak","Making more soot to raise radiation"],["Kompresör işini azaltıp verimi artırmak","Cutting compressor work to raise efficiency"],["Yakıtı ön ısıtıp tutuşmayı hızlandırmak","Preheating fuel for faster ignition"]],
+42:[["Düşük alev hızı ve yakıt kaynaklı yüksek NOx","Low flame speed and high fuel-bound NOx"],["Çok yüksek alev hızı ve geri tepme riski","Very high flame speed and flashback risk"],["Yüksek is ve CO2 emisyonu","High soot and CO2 emissions"],["Çok yüksek ısıl değer ve aşırı sıcak alev","Very high heating value and overly hot flame"]],
+45:[["Düşük jet hızıyla itki verimi artar","Lower jet velocity raises propulsive efficiency"],["Yüksek jet hızıyla daha çok itki verirler","Higher jet velocity gives more thrust"],["Kompresör gerektirmedikleri için hafiftirler","They need no compressor, so they are light"],["Süpersonik uçuşta en verimli motorlardır","They are most efficient in supersonic flight"]],
+46:[["Bypass debisinin çekirdek debisine oranı","Bypass flow over core flow"],["Fan çapının çekirdek çapına oranı","Fan diameter over core diameter"],["Fan itkisinin toplam itkiye oranı","Fan thrust over total thrust"],["Yakıt debisinin hava debisine oranı","Fuel flow over air flow"]],
+47:[["Birim itki başına yakıt debisi","Fuel flow per unit thrust"],["Birim güç başına hava debisi","Air flow per unit power"],["Birim yakıt başına üretilen itki","Thrust produced per unit fuel"],["Birim ağırlık başına itki","Thrust per unit weight"]],
+48:[["Büyük itki artışı; çok yüksek yakıt tüketimi","Large thrust boost; very high fuel use"],["Daha düşük gürültü; ağırlık artışı","Lower noise; added weight"],["Daha yüksek verim; ek maliyet yok","Higher efficiency; no extra cost"],["Daha düşük egzoz sıcaklığı; daha az itki","Lower exhaust temperature; less thrust"]],
+49:[["Sıkıştırma için ileri hız gerekir","It needs forward speed for compression"],["Yakıtı ancak uçuşta pompalanabilir","Its fuel can only be pumped in flight"],["Türbini durgun hâlde dönemez","Its turbine cannot turn at rest"],["Lülesi yerde kapalı konumdadır","Its nozzle is closed on the ground"]],
+51:[["Uçak motorundan türetilmiş yer tipi türbin","A ground turbine derived from an aircraft engine"],["Yalnızca uçaklarda kullanılan turbofan","A turbofan used only on aircraft"],["Uçak egzozuyla çalışan buhar türbini","A steam turbine run on aircraft exhaust"],["Havaalanlarında kullanılan rüzgâr türbini","A wind turbine used at airports"]],
+55:[["Fakir ön karışımla alev sıcaklığını düşürmek","Lowering flame temperature by lean premixing"],["Zengin difüzyon alevleriyle yanmak","Burning with rich diffusion flames"],["Yanma odasına su püskürtmek","Injecting water into the combustor"],["Egzozu katalizörle arıtmak","Treating the exhaust with a catalyst"]],
+56:[["NOx düşer, güç artar, ısı oranı kötüleşir","NOx falls, power rises, heat rate worsens"],["NOx artar, güç düşer, verim artar","NOx rises, power falls, efficiency rises"],["NOx değişmez, yalnızca CO düşer","NOx is unchanged, only CO falls"],["NOx düşer, güç de verim de artar","NOx falls, both power and efficiency rise"]],
+57:[["NH3/üre ile katalizörde N2 ve H2O'ya indirger","Reduces it to N2 and H2O with NH3/urea on a catalyst"],["NOx'i katalizörde CO2 ve su buharına çevirir","Turns NOx into CO2 and steam on a catalyst"],["Alevi söndürüp NOx oluşumunu durdurur","Puts out the flame to stop NOx forming"],["Egzozu soğutup NOx'i yoğuşturur","Cools the exhaust so NOx condenses"]],
+58:[["Düşük alev sıcaklığında CO oksidasyonu tamamlanmaz","CO oxidation stays incomplete at low flame temperature"],["Kısmi yükte daha çok yakıt yakıldığı için","More fuel is burned at part load"],["Kompresör kısmi yükte surge yaptığı için","The compressor surges at part load"],["NOx arttığı için CO de birlikte artar","NOx rises, so CO rises with it"]],
+60:[["Hidrokarbon alev cephesinde CH + N2 ile","At hydrocarbon flame fronts via CH + N2"],["Yalnızca hidrojen alevlerinde O + N2 ile","Only in hydrogen flames via O + N2"],["Egzoz bacasında NO'nun oksitlenmesiyle","In the stack as NO oxidizes"],["Kompresörde havanın ısınmasıyla","In the compressor as air heats up"]],
+61:[["Fakir, yüksek basınçlı, ılımlı sıcaklıkta","Lean, high-pressure, moderate temperature"],["Zengin, atmosferik, çok sıcak yanmada","Rich, atmospheric, very hot combustion"],["Yalnızca katı yakıtların yanmasında","Only when burning solid fuels"],["Yalnızca stokiyometrik difüzyon alevlerinde","Only in stoichiometric diffusion flames"]],
+63:[["H/C oranı yüksektir; enerjinin bir kısmı H2O'dan gelir","Its H/C ratio is high; part of the energy comes from H2O"],["Daha yavaş yandığı için daha az karbon oksitlenir","It burns more slowly, so less carbon oxidizes"],["Daha düşük sıcaklıkta yandığı için CO2 az oluşur","It burns cooler, so less CO2 forms"],["İçerdiği azot CO2 oluşumunu bastırır","Its nitrogen suppresses CO2 formation"]],
+64:[["Alev sıcaklığı ve yerel sıcak noktalar artabilir","Flame temperature and local hot spots can rise"],["Hidrojen molekülünde azot bulunduğu için","The hydrogen molecule contains nitrogen"],["Hidrojen yanınca CO2 ve CO ürettiği için","Burning hydrogen makes CO2 and CO"],["Yanma verimi düşüp yanmamış yakıt kaldığı için","Combustion efficiency drops, leaving unburned fuel"]],
+65:[["Brayton üstte, Rankine altta; HRSG ile bağlı","Brayton on top, Rankine below; linked by an HRSG"],["Rankine üstte, Brayton altta; kondenserle bağlı","Rankine on top, Brayton below; linked by a condenser"],["İki gaz türbini seri; ara soğutucuyla bağlı","Two gas turbines in series; linked by an intercooler"],["Otto ve Diesel çevrimleri; ortak krank milinde","Otto and Diesel cycles on a common crankshaft"]],
+67:[["Gaz ile buharlaşan su arasındaki en küçük fark","The smallest gap between gas and boiling water"],["Kazandaki en yüksek su-buhar basıncı","The highest water-steam pressure in the boiler"],["Baca gazının en yüksek sıcaklığı","The highest stack gas temperature"],["Besleme pompasının çıkış basıncı","The feed pump outlet pressure"]],
+69:[["Marş motoru mili kendi kendine yeter devre çıkarır","A starter spins the shaft to self-sustaining speed"],["Yakıt doğrudan türbine püskürtülüp yakılır","Fuel is sprayed and burned on the turbine"],["Kompresör çalışmadan ateşlenip hızlandırılır","It is ignited and accelerated without the compressor"],["Basınçlı hava tankı türbini tam devre çıkarır","A compressed-air tank spins it to full speed"]],
+70:[["Çok daha düşüktür (≈%3–5); yakalama zorlaşır","Much lower (≈3–5%); capture gets harder"],["Çok daha yüksektir (≈%30); yakalama kolaylaşır","Much higher (≈30%); capture gets easier"],["Aynıdır (≈%13); yakalama farkı yoktur","The same (≈13%); no difference for capture"],["Neredeyse sıfırdır; yakalamaya gerek yoktur","Almost zero; no capture needed"]],
+71:[["Sıcak günde havayı soğutup gücü artırır","Cools air on hot days and raises power"],["Egzozdaki partikülleri yıkayıp temizler","Washes particles out of the exhaust"],["Yakıtı ön ısıtıp verimi artırır","Preheats fuel to raise efficiency"],["Soğuk günde buzlanmayı önler","Prevents icing on cold days"]],
+72:[["Ticari işletmeye giren ilk elektrik üreten gaz türbini","The first electricity-generating gas turbine in commercial use"],["Uçağa takılan ilk turbojet motoru","The first turbojet fitted to an aircraft"],["Dünyanın ilk kombine çevrim santrali","The world's first combined cycle plant"],["Hidrojenle çalışan ilk gaz türbini","The first gas turbine to run on hydrogen"]],
+74:[["Özgül iş ve verim artar","Specific work and efficiency rise"],["Güç düşer, verim artar","Power falls, efficiency rises"],["Verim düşer, güç artar","Efficiency falls, power rises"],["Ne güç ne verim değişir","Neither power nor efficiency changes"]],
+75:[["Kanadın içine sıvı yakıt doldurmak","Filling the blade with liquid fuel"],["İç konveksiyon kanallarından hava geçirmek","Passing air through internal convection channels"],["Yüzeyde film soğutma delikleri açmak","Drilling film cooling holes in the surface"],["İç yüzeye çarpma (impingement) jetleri yöneltmek","Aiming impingement jets at the inner surface"]],
+77:[["İtriya ile kararlı zirkonya (YSZ)","Yttria-stabilized zirconia (YSZ)"],["Alüminyum oksitle kaplı bakır","Copper coated with aluminum oxide"],["Silisyum karbür lif takviyeli cam","Silicon carbide fiber-reinforced glass"],["Kobalt esaslı metal köpük","Cobalt-based metal foam"]],
+78:[["Oksidasyon koruması ve yapışma (TGO büyür)","Oxidation protection and adhesion (TGO grows)"],["Isı iletimini artırıp kanadı soğutmak","Raising heat conduction to cool the blade"],["Kanadı hafifletip merkezkaç yükü azaltmak","Making the blade lighter to cut centrifugal load"],["Elektrik iletip statik yükü boşaltmak","Conducting electricity to drain static charge"]],
+79:[["Tane sınırı yoktur; sürünme dayanımı yüksektir","No grain boundaries; high creep strength"],["Daha ucuzdur; döküm süresi kısadır","Cheaper; shorter casting time"],["Daha hafiftir; merkezkaç yük azalır","Lighter; lower centrifugal load"],["Soğutma gerektirmez; delik açılmaz","Need no cooling; no holes are drilled"]],
+81:[["Sürünme kopma ömrünü tahmin etmek","Predicting creep rupture life"],["Yorulma çatlak ilerleme hızını ölçmek","Measuring fatigue crack growth rate"],["Kompresör surge payını hesaplamak","Computing compressor surge margin"],["Laminer alev hızını tahmin etmek","Estimating laminar flame speed"]],
+82:[["Birinci kademe stator (nozul) kanatları","First-stage stator (nozzle) vanes"],["Son kademe rotor kanatları","Last-stage rotor blades"],["Egzoz difüzörü ve baca","Exhaust diffuser and stack"],["Kompresör çıkış kanatları","Compressor exit vanes"]],
+83:[["Kükürt ve sodyum kaynaklı tuzlar","Sulfur- and sodium-derived salts"],["Saf oksijen ve argon karışımı","A mix of pure oxygen and argon"],["Tek başına su buharı","Water vapor on its own"],["Azot ve karbondioksit","Nitrogen and carbon dioxide"]],
+84:[["Performans cezasıdır; o hava yanmaya katılmaz","A performance penalty; that air skips combustion"],["Verimi her koşulda artırır","It raises efficiency in every case"],["Çevrime hiçbir etkisi yoktur","It has no effect on the cycle"],["Kompresör işini tamamen ortadan kaldırır","It removes compressor work entirely"]],
+85:[["Uç kaçağı kayba yol açar","Tip leakage causes losses"],["Kanatların ısıl genleşmesini durdurur","It stops thermal growth of the blades"],["Kullanılacak yakıt türünü belirler","It decides which fuel can be used"],["Yalnızca gürültüyü etkiler","It only affects noise"]],
+86:[["Isı salınımı basınçla aynı fazdaysa","When heat release is in phase with pressure"],["Isı salınımı basınçla ters fazdaysa","When heat release is out of phase with pressure"],["Basınç dalgalanmaları tamamen sönmüşse","When pressure fluctuations have died out"],["Isı salınımı sabit ve dalgasızsa","When heat release is steady"]],
+87:[["Alev küçük dalgalanmalara çok duyarlıdır","The flame is very sensitive to small fluctuations"],["Daha çok yakıt yaktıkları için","They burn more fuel"],["Kompresörleri olmadığı için","They have no compressor"],["Alev sıcaklığı çok yüksek olduğu için","Their flame temperature is very high"]],
+88:[["Helmholtz rezonatörleri ve yakıt kademelendirme","Helmholtz resonators and fuel staging"],["Daha büyük jeneratör ve volan","A larger generator and flywheel"],["Kompresör kademelerini azaltmak","Removing compressor stages"],["Egzozu kısmen kapatmak","Partly blocking the exhaust"]],
+89:[["Isı salınımı dalgalanmasını hız dalgalanmasına","Heat release fluctuation to velocity fluctuation"],["Basınç dalgalanmasını sıcaklık ortalamasına","Pressure fluctuation to mean temperature"],["Yakıt maliyetini üretilen güce","Fuel cost to power produced"],["Kanat sayısını rotor devrine","Blade count to rotor speed"]],
+90:[["Yüksek titreşim ve donanım hasarı","High vibration and hardware damage"],["Verim iki katına çıkar","Efficiency doubles"],["Emisyonlar sıfıra iner","Emissions drop to zero"],["Yalnızca ses biraz artar, zarar olmaz","Only a little more noise, no harm"]],
+91:[["Yaklaşık 2,4 kat (≈120 / ≈50 MJ/kg)","About 2.4 times (≈120 / ≈50 MJ/kg)"],["Yaklaşık yarısı (≈25 / ≈50 MJ/kg)","About half (≈25 / ≈50 MJ/kg)"],["Hemen hemen aynı (≈50 / ≈50 MJ/kg)","About the same (≈50 / ≈50 MJ/kg)"],["Yaklaşık 10 kat (≈500 / ≈50 MJ/kg)","About 10 times (≈500 / ≈50 MJ/kg)"]],
+93:[["Su buharı; yüksek sıcaklıkta NOx","Water vapor; NOx at high temperature"],["CO2 ve su buharı","CO2 and water vapor"],["Karbon monoksit ve hidrojen","Carbon monoxide and hydrogen"],["İs ve uçucu kül","Soot and fly ash"]],
+94:[["Alev hızını ve kararlılığı artırır","It raises flame speed and stability"],["Alevi tamamen söndürür","It extinguishes the flame entirely"],["CO2 emisyonunu belirgin artırır","It clearly raises CO2 emissions"],["Alev hızını yarıya düşürür","It halves the flame speed"]],
+95:[["Farklı yakıtlarla güvenle çalışabilmek için","To run safely on different fuels"],["Yalnızca tek bir yakıta kilitlenmek için","To lock onto a single fuel"],["Kompresörü sık sık değiştirebilmek için","To swap the compressor often"],["Egzoz sıcaklığını sabit tutmak için","To keep exhaust temperature constant"]],
+97:[["Geri tepme ve alevin brülöre tutunması","Flashback and flame holding in the burner"],["Alevin çok yavaşlayıp sönmesi","The flame slowing down and blowing out"],["İs oluşumunun hızla artması","Soot formation rising quickly"],["CO2 emisyonunun artması","CO2 emissions rising"]],
+98:[["Genişleme daha yüksek sıcaklıkta olur","Expansion takes place at higher temperature"],["Türbinde kanat sayısı daha fazladır","The turbine has more blades"],["Türbin kompresörden daha hızlı döner","The turbine spins faster than the compressor"],["Kompresör çevreye ısı kaybeder","The compressor loses heat to the surroundings"]],
+99:[["Belirgin biçimde azalır","It falls noticeably"],["Hiç etkilenmez","It is not affected"],["Biraz artar","It rises slightly"],["Yalnızca egzoz sıcaklığı düşer","Only exhaust temperature falls"]],
+103:[["Sıcaklık yüksektir; ürünlerde CO2 ve H2O vardır","Higher temperature; products contain CO2 and H2O"],["Basınç düşük olduğu için cp artar","Lower pressure raises cp"],["Türbinde havanın bir kısmı yoğuşur","Some air condenses in the turbine"],["Türbinde gaz hızı daha yüksektir","Gas velocity is higher in the turbine"]],
+109:[["Aynı güç için daha küçük makine yeter","A smaller machine gives the same power"],["Yakıt tüketimini her zaman sıfırlar","It always cuts fuel use to zero"],["Kompresörü gereksiz kılar","It makes the compressor unnecessary"],["Egzoz sıcaklığını ortam düzeyine indirir","It brings exhaust down to ambient"]],
+110:[["Atık ısıyla üretilen buhar türbinden geçer","Steam from waste heat passes through the turbine"],["Buhar kompresörün yerini tamamen alır","Steam fully replaces the compressor"],["Buhar yalnızca NOx'i artırır","Steam only raises NOx"],["Buhar egzozu soğutup bacaya verir","Steam cools the exhaust before the stack"]],
+111:[["Kritik nokta yakınında sıkıştırma işi düşüktür","Compression work is low near the critical point"],["Hiç ısı gerektirmeden iş üretir","It produces work without any heat"],["Havayla açık çevrimde çalışır","It runs open-cycle on air"],["Isı değiştiricisiz, tek kademeli çalışır","It runs single-stage without heat exchangers"]],
+112:[["Ericsson çevrimi","The Ericsson cycle"],["Otto çevrimi","The Otto cycle"],["Diesel çevrimi","The Diesel cycle"],["Rankine çevrimi","The Rankine cycle"]],
+115:[["Güç azalır; verim pek değişmez","Power falls; efficiency changes little"],["Güç artar; verim azalır","Power rises; efficiency falls"],["Güç de verim de iki katına çıkar","Power and efficiency both double"],["Güç değişmez; verim yarıya iner","Power unchanged; efficiency halves"]],
+116:[["Yanma sıcaklığı (TIT) düşürülür","Firing temperature (TIT) is lowered"],["Kompresör kısmi yükte durdurulur","The compressor is stopped at part load"],["Jeneratör frekansı düşürülür","Generator frequency is lowered"],["Daha düşük ısıl değerli yakıta geçilir","A lower heating value fuel is used"]],
+122:[["Kanat dizisindeki yavaşlamayı (W2/W1 ≳ 0,72)","Deceleration in a blade row (W2/W1 ≳ 0.72)"],["Kanat uç hızını (U ≲ 300 m/s)","Blade tip speed (U ≲ 300 m/s)"],["Yanma sıcaklığını (T ≲ 1500 K)","Firing temperature (T ≲ 1500 K)"],["Kademe basınç oranını (π ≲ 1,1)","Stage pressure ratio (π ≲ 1.1)"]],
+124:[["Ön dönüş vererek göreli Mach'ı ve debiyi kontrol","Pre-swirl to control relative Mach and flow"],["Yakıtı havayla karıştırıp brülöre yollamak","Mixing fuel with air for the burner"],["Türbin kanatlarına soğutma havası taşımak","Carrying cooling air to turbine blades"],["Jeneratörün uyartım akımını ayarlamak","Setting the generator excitation current"]],
+125:[["Uçta göreli akış süpersonik, kökte ses altı","Relative flow supersonic at tip, subsonic at hub"],["Kökte süpersonik, uçta ses altı","Supersonic at hub, subsonic at tip"],["Akış her yerde Mach 0,3'ün altında","Flow below Mach 0.3 everywhere"],["Kanatlar sabittir, yalnızca stator döner","Blades are fixed; only the stator turns"]],
+126:[["Kord uzunluğunun kanat aralığına oranı","Chord length over blade pitch"],["Kanat malzemesinin yoğunluğu","The density of the blade material"],["Kanat kalınlığının kord uzunluğuna oranı","Blade thickness over chord length"],["Kanat sayısı ile devrin çarpımı","Blade count times speed"]],
+127:[["Çıkıştaki teğetsel hızın kanat hızından az olması","Exit tangential velocity falling below blade speed"],["Milin yatak içinde eksenel kayması","The shaft sliding axially in its bearing"],["Tahrik kayışının kasnakta kayması","A drive belt slipping on its pulley"],["Akışın çarkı ters yönde döndürmesi","Flow turning the impeller backward"]],
+128:[["Çark, difüzör ve salyangoz","Impeller, diffuser and volute"],["Rotor, stator ve alev tüpü","Rotor, stator and flame tube"],["Lüle, art yakıcı ve fan","Nozzle, afterburner and fan"],["Piston, silindir ve krank","Piston, cylinder and crank"]],
+131:[["Yoğunluk artarken eksenel hızı korumak için","To keep axial velocity as density rises"],["Rastgele, yalnızca ağırlığı azaltmak için","Randomly, only to save weight"],["Türbine giden havayı soğutmak için","To cool the air going to the turbine"],["Yakıtı hızlandırıp karıştırmak için","To accelerate and mix the fuel"]],
+132:[["Çalışma çizgisi ile surge çizgisi arasındaki pay","The margin between operating line and surge line"],["Kanat ucu ile gövde arasındaki boşluk","The gap between blade tip and casing"],["Yakıt tankındaki rezerv miktarı","The reserve in the fuel tank"],["Egzoz sıcaklığı ile sınır arasındaki fark","The gap between exhaust temperature and its limit"]],
+133:[["Ön kademeler ayrılmaya, arkalar boğulmaya yatkın","Front stages tend to stall, rear stages to choke"],["Tüm kademeler aynı noktada çalışır","All stages work at the same point"],["Arka kademeler ayrılmaya, önler boğulmaya yatkın","Rear stages tend to stall, front stages to choke"],["Yalnızca son kademe yük taşır","Only the last stage carries load"]],
+134:[["Düşük sıcaklık ve yüksek nemde","At low temperature and high humidity"],["Her sıcak yaz gününde","On every hot summer day"],["Yalnızca kuru çöl koşullarında","Only in dry desert conditions"],["Yalnızca tam yükte","Only at full load"]],
+135:[["Aşınma, kirlenme ve korozyonu azaltmak","Reducing erosion, fouling and corrosion"],["Giriş havasını ısıtıp buzlanmayı önlemek","Heating inlet air to prevent icing"],["Hava debisini artırıp gücü yükseltmek","Raising air flow to boost power"],["Kompresör gürültüsünü artırmak","Raising compressor noise"]],
+136:[["Aşınma malzeme koparır; kirlenme birikinti yapar","Erosion removes material; fouling builds deposits"],["İkisi de aynı olayın farklı adlarıdır","Both are names for the same thing"],["Kirlenme malzeme koparır; aşınma birikinti yapar","Fouling removes material; erosion builds deposits"],["İkisi de yalnızca türbin kanatlarında olur","Both happen only on turbine blades"]],
+137:[["Dönmenin doğal frekansa denk geldiği hız","The speed where rotation matches a natural frequency"],["Kanat uçlarında ses hızına ulaşılan hız","The speed where blade tips reach sonic speed"],["Yakıt debisinin en yüksek olduğu hız","The speed of maximum fuel flow"],["Kompresörün boğulduğu hız","The speed at which the compressor chokes"]],
+138:[["Ön kademe ayrılmasını ve surge'ü önlemek","To prevent front-stage stall and surge"],["Yakıttan tasarruf etmek","To save fuel"],["Jeneratörü soğutmak","To cool the generator"],["Egzoz sıcaklığını yükseltmek","To raise exhaust temperature"]]
+};
+
+Object.assign(FIX,{
+143:[["Açısal momentum akısı / (yarıçap × eksenel momentum akısı)","Angular momentum flux / (radius × axial momentum flux)"],["Teğetsel hız / (ses hızı × eksenel hız)","Tangential velocity / (sound speed × axial velocity)"],["Eksenel momentum akısı / açısal momentum akısı","Axial momentum flux / angular momentum flux"],["Teğetsel kinetik enerji / basınç kuvveti","Tangential kinetic energy / pressure force"]],
+145:[["Basınçlı girdaplı ve hava destekli (airblast)","Pressure-swirl and airblast"],["Karbüratör ve venturi karıştırıcı","Carburetor and venturi mixer"],["Ultrasonik ve elektrostatik püskürtücü","Ultrasonic and electrostatic atomizers"],["Buhar kazanı ve kızdırıcı","Steam boiler and superheater"]],
+148:[["Çapın karesi zamanla doğrusal azalır","Diameter squared falls linearly with time"],["Çap zamanla doğrusal artar","Diameter grows linearly with time"],["Çapın küpü zamanla doğrusal azalır","Diameter cubed falls linearly with time"],["Damla kütlesi zamanla sabit kalır","Droplet mass stays constant over time"]],
+149:[["Daha sıcağa dayanır, daha az soğutma ister","Withstands more heat, needs less cooling"],["Daha ucuzdur ama daha ağırdır","Cheaper but heavier"],["Isıyı daha iyi iletip astarı soğutur","Conducts heat better to cool the liner"],["Kaynakla kolayca onarılabilir","Easily repaired by welding"]],
+150:[["Kompakt yapı ve daha düzgün çıkış sıcaklığı","Compact build and more uniform exit temperature"],["Her kutunun ayrı sökülüp test edilebilmesi","Each can can be removed and tested separately"],["Hiç yakıt enjektörüne gerek olmaması","No fuel injectors are needed"],["Yalnızca katı yakıtlar için uygun olması","Suited only to solid fuels"]],
+151:[["Alevi kalkışta komşu kutulara iletmek","Carrying the flame to neighboring cans at start-up"],["Kutular arasında soğutma havası dağıtmak","Sharing cooling air between cans"],["Kutulardaki basıncı eşitleyip surge'ü önlemek","Equalizing can pressures to prevent surge"],["Egzoz gazını kutulara geri döndürmek","Returning exhaust gas to the cans"]],
+152:[["Düşük basınç ve sıcaklık tutuşmayı zorlaştırır","Low pressure and temperature hinder ignition"],["İrtifada fazla oksijen alevi söndürür","Excess oxygen at altitude blows out the flame"],["Yüksek irtifada basınç çok yükselir","Pressure rises too high at altitude"],["Kompresör irtifada çok hızlı döner","The compressor spins too fast at altitude"]],
+153:[["Aksi hâlde ön karıştırıcıda tutuşma olabilir","Otherwise ignition can occur in the premixer"],["Aksi hâlde karışım fazla zenginleşir","Otherwise the mixture becomes too rich"],["Aksi hâlde kompresör surge yapar","Otherwise the compressor surges"],["Aksi hâlde alev hızı sıfıra düşer","Otherwise flame speed drops to zero"]],
+155:[["Türbülans alev yüzeyini kırıştırıp büyütür","Turbulence wrinkles and enlarges the flame surface"],["Türbülans yakıtı ısıtıp tutuşturur","Turbulence heats and ignites the fuel"],["Türbülans basıncı düşürüp alevi hızlandırır","Turbulence lowers pressure to speed the flame"],["Türbülans kimyasal reaksiyon hızını değiştirmez ama oksijeni artırır","Turbulence adds oxygen without changing chemistry"]],
+156:[["Alev zaman ölçeğini Kolmogorov zaman ölçeğiyle","Flame time scale with the Kolmogorov time scale"],["Ses hızını ortalama akış hızıyla","Sound speed with mean flow velocity"],["Viskoz kuvvetleri atalet kuvvetleriyle","Viscous forces with inertial forces"],["Isı iletimini kütle yayınımıyla","Heat conduction with mass diffusion"]],
+157:[["Her yükte alevi kararlı, emisyonu düşük tutmak","Keeping the flame stable and emissions low at all loads"],["Yakıtı ön ısıtıp verimi artırmak","Preheating fuel to raise efficiency"],["Acil durumda türbini durdurmak","Shutting the turbine down in emergencies"],["Kompresör yıkama suyunu dağıtmak","Distributing compressor wash water"]],
+158:[["Ana alevi kararlı tutar; NOx'i artırır","Steadies the main flame; raises NOx"],["Yakıtı soğutur; bedeli yoktur","Cools the fuel; no cost"],["Ana alevi söndürür; CO'yu azaltır","Puts out the main flame; cuts CO"],["Egzozu temizler; CO2'yi artırır","Cleans the exhaust; raises CO2"]],
+159:[["Yakıtın ısıl bozunmasıyla karbon birikmesi","Carbon deposits from thermal breakdown of fuel"],["Yakıtın soğukta donup nozulu tıkaması","Fuel freezing and blocking the nozzle"],["Nozul ucunun aşırı ısıyla erimesi","The nozzle tip melting from heat"],["Yakıttaki suyun kaynayıp buhar kabarcığı yapması","Water in fuel boiling into bubbles"]],
+160:[["Merkezkaç gerilme kökte en yüksektir","Centrifugal stress is highest at the root"],["Kök bölgesinden hiç akış geçmez","No flow passes the root region"],["Kök bölgesi seramikten yapılır","The root is made of ceramic"],["Kökte soğutma havası en sıcaktır","Cooling air is hottest at the root"]],
+161:[["Yaklaşık 10 kat düşük (≈0,02 / ≈0,3 mJ)","About 10 times lower (≈0.02 / ≈0.3 mJ)"],["Yaklaşık 10 kat yüksek (≈3 / ≈0,3 mJ)","About 10 times higher (≈3 / ≈0.3 mJ)"],["Yaklaşık aynı (≈0,3 / ≈0,3 mJ)","About the same (≈0.3 / ≈0.3 mJ)"],["Yaklaşık 100 kat yüksek (≈30 / ≈0,3 mJ)","About 100 times higher (≈30 / ≈0.3 mJ)"]],
+162:[["Hastelloy X gibi nikel esaslı alaşımlar","Nickel-based alloys such as Hastelloy X"],["Yüksek mukavemetli alüminyum alaşımları","High-strength aluminum alloys"],["Düşük karbonlu yapı çeliği","Low-carbon structural steel"],["Oksijensiz bakır ve pirinç","Oxygen-free copper and brass"]],
+163:[["Birim hava debisi başına itki (F/ṁ)","Thrust per unit air flow (F/ṁ)"],["Birim yakıt debisi başına itki","Thrust per unit fuel flow"],["Motor ağırlığı başına itki","Thrust per engine weight"],["Lüle alanı başına itki","Thrust per nozzle area"]],
+165:[["Yalnızca kompresörü ve yardımcıları çalıştırmak","Only to drive the compressor and accessories"],["Uçağın tüm elektriğini üretmek","To generate all the aircraft's electricity"],["Lüleden önce havayı soğutmak","To cool the air before the nozzle"],["Kanatlara doğrudan itki vermek","To give thrust directly to the wings"]],
+167:[["Yakınsak-ıraksak (de Laval) lüle","Convergent-divergent (de Laval) nozzle"],["Yalnızca yakınsak lüle","Convergent-only nozzle"],["Yalnızca ıraksak lüle","Divergent-only nozzle"],["Sabit kesitli düz lüle","Straight constant-area nozzle"]],
+169:[["Gücü bir mile veren gaz türbini","A gas turbine that delivers shaft power"],["Yalnızca jet itkisi üreten motor","An engine producing only jet thrust"],["Buharla çalışan pistonlu motor","A steam-driven piston engine"],["Oksitleyicisini taşıyan roket motoru","A rocket engine carrying its oxidizer"]],
+170:[["Fan, türbinden daha yavaş dönebilir","The fan can turn slower than the turbine"],["Fan, türbinden daha hızlı döner","The fan turns faster than the turbine"],["Kompresör tamamen kaldırılır","The compressor is removed entirely"],["Türbin dişlilerle soğutulur","The turbine is cooled by gears"]],
+171:[["Yakıt tasarrufu; gürültü zorluğu","Fuel savings; a noise challenge"],["Süpersonik hız; maliyet zorluğu","Supersonic speed; a cost challenge"],["Sıfır emisyon; ağırlık zorluğu","Zero emissions; a weight challenge"],["Daha çok itki; yakıt tüketimi zorluğu","More thrust; a fuel-burn challenge"]],
+172:[["Giren havanın momentumu (ṁ·V0)","Momentum of entering air (ṁ·V0)"],["Kanat yüzeyindeki sürtünme","Friction on the wing surface"],["Lüledeki basınç kaybı (Δp·A)","Pressure loss in the nozzle (Δp·A)"],["Çıkan gazın momentumu (ṁ·Ve)","Momentum of leaving gas (ṁ·Ve)"]],
+173:[["Azalır; koç sürüklemesi artar","It falls; ram drag rises"],["Artar; koç basıncı artar","It rises; ram pressure rises"],["Değişmez; debi sabittir","Unchanged; flow is fixed"],["Önce sıfıra iner, sonra artar","It drops to zero, then rises"]],
+174:[["Yanma süpersonik akışta olur","Combustion happens in supersonic flow"],["Girişte bir kompresörü vardır","It has an inlet compressor"],["Pervaneyle itki üretir","It makes thrust with a propeller"],["Yanma ses altı akışta olur","Combustion happens in subsonic flow"]],
+177:[["İnişte uçağın yavaşlamasına yardım eder","It helps the aircraft slow on landing"],["Kalkışta itkiyi kısa süre artırır","It briefly boosts takeoff thrust"],["Yakıtı ısıtıp donmasını önler","It heats fuel to stop freezing"],["Türbin kanatlarını soğutur","It cools the turbine blades"]],
+178:[["Aşınma ve kirlenme verimi düşürür","Wear and fouling lower efficiency"],["Yakıt zamanla daha soğuk olur","The fuel gets colder over time"],["Uçak zamanla hafifler","The aircraft gets lighter over time"],["Sensörler zamanla daha düşük okur","Sensors read lower over time"]],
+184:[["Türbin geri basıncını korumak için","To keep turbine back pressure"],["Gürültüyü artırmak için","To raise noise"],["Yakıtı soğutmak için","To cool the fuel"],["Jet hızını düşürmek için","To lower jet velocity"]],
+185:[["Düşük sıcaklık ve kötü püskürtmeyle yanma eksik kalır","Low temperature and poor atomization leave combustion incomplete"],["Rölantide çok fazla yakıt yandığı için","Too much fuel burns at idle"],["Kompresör rölantide durduğu için","The compressor stops at idle"],["Rölantide alev çok sıcak olduğu için","The flame is too hot at idle"]],
+187:[["Zengin bölgelerde oluşan is parçacıkları","Soot particles formed in rich zones"],["Egzozda yoğuşan su damlacıkları","Water droplets condensing in the exhaust"],["Girişten emilen kum taneleri","Sand grains drawn in at the inlet"],["Yataklardan kopan metal talaşı","Metal shavings from the bearings"]],
+189:[["Kg yakıt başına kirletici (g/kg)","Pollutant per kg of fuel (g/kg)"],["Egzozdaki kirleticinin hacim yüzdesi","Volume percent of pollutant in the exhaust"],["kWh elektrik başına kirletici (g/kWh)","Pollutant per kWh of electricity (g/kWh)"],["Kirleticinin %15 O2'deki ppm değeri","Pollutant ppm at 15% O2"]],
+197:[["Metan CO2'den ~28–30 kat güçlü sera gazıdır","Methane is a ~28–30× stronger greenhouse gas"],["Metan atmosferde oksijen üretir","Methane produces oxygen in the atmosphere"],["Metan ozon tabakasını onarır","Methane repairs the ozone layer"],["Metan CO2'den ~30 kat zayıf sera gazıdır","Methane is a ~30× weaker greenhouse gas"]],
+198:[["Tepkimeye girmeden çıkan amonyak","Ammonia leaving without reacting"],["Amonyak tankından olan sızıntı","A leak from the ammonia tank"],["Katalizörün amonyakla erimesi","The catalyst melting from ammonia"],["NOx'in amonyağa dönüşmesi","NOx turning into ammonia"]],
+199:[["CO ve UHC'yi CO2 ve H2O'ya oksitler","Oxidizes CO and UHC to CO2 and H2O"],["NOx'i N2 ve O2'ye indirger","Reduces NOx to N2 and O2"],["SO2'yi katalizörde tutar","Captures SO2 on the catalyst"],["CO2'yi CO ve O2'ye ayırır","Splits CO2 into CO and O2"]],
+200:[["Düşük sıcaklıkta yüzeyde yakıp çok düşük NOx","Burning on a surface at low temperature for ultra-low NOx"],["Daha çok is üretip ışınımı artırmak","Making more soot to raise radiation"],["Kompresörü katalizörle değiştirmek","Replacing the compressor with a catalyst"],["Alev sıcaklığını yükseltip verimi artırmak","Raising flame temperature to boost efficiency"]],
+202:[["Dağılmış reaksiyonlar, sıcak nokta yok","Distributed reactions, no hot spots"],["Daha sıcak ve kısa alev","A hotter, shorter flame"],["Yakıt gerektirmeyen yanma","Combustion without fuel"],["CO2'yi tamamen ortadan kaldırır","Removes CO2 entirely"]],
+203:[["O2'yi ve alev sıcaklığını düşürerek","By lowering O2 and flame temperature"],["Yakıt debisini artırarak","By raising fuel flow"],["Basıncı ortadan kaldırarak","By removing pressure"],["Oksijen derişimini artırarak","By raising oxygen concentration"]],
+205:[["Ozon üretir, metanı azaltır; net ısıtır","Makes ozone, destroys methane; net warming"],["Yalnızca metanı azaltır; net soğutur","Only destroys methane; net cooling"],["Hiçbir iklim etkisi yoktur","It has no climate effect"],["Yalnızca ozonu yok eder; net soğutur","Only destroys ozone; net cooling"]],
+206:[["Çok su buharı oluşur; kuru baz karşılaştırmayı çarpıtır","Much water vapor forms; the dry basis distorts comparison"],["Hidrojen yanınca hiç NOx oluşmaz","Burning hydrogen forms no NOx at all"],["Egzozdaki oksijen ölçülemez","Exhaust oxygen cannot be measured"],["ppm birimi hidrojende tanımsızdır","The ppm unit is undefined for hydrogen"]],
+207:[["Alev stokiyometrik, en sıcak yüzeyde yanar","The flame burns at the stoichiometric, hottest surface"],["Daha az yakıt yaktıkları için","They burn less fuel"],["Alevleri daha soğuk olduğu için","Their flames are cooler"],["Fazla hava ile seyreltildikleri için","They are diluted by excess air"]],
+208:[["Verim, düşük karbonlu yakıt, karbon yakalama","Efficiency, low-carbon fuels, carbon capture"],["SCR ve oksidasyon katalizörü","SCR and oxidation catalysts"],["Su ve buhar püskürtme","Water and steam injection"],["Daha yüksek baca ve seyreltme","A taller stack and dilution"]],
+209:[["Üç basınçlı ve ara ısıtmalı","Three pressures with reheat"],["Tek basınçlı, ara ısıtmasız","Single pressure, no reheat"],["İki basınçlı, kızdırıcısız","Two pressures, no superheater"],["Yalnızca sıcak su üreten","Hot water only"]],
+210:[["Sıcaklık farklarını ve ekserji kaybını azaltmak","Cutting temperature gaps and exergy loss"],["Kazanı hafifletip maliyeti düşürmek","Making the boiler lighter and cheaper"],["Baca gazı sıcaklığını yükseltmek","Raising stack gas temperature"],["Besleme suyu ihtiyacını ortadan kaldırmak","Removing the need for feedwater"]],
+211:[["Buhar ve güç artar; verim genellikle düşer","Steam and power rise; efficiency usually falls"],["Verim artar; ek maliyet yoktur","Efficiency rises; no extra cost"],["Gaz türbini durur; yalnızca kazan çalışır","The gas turbine stops; only the boiler runs"],["Buhar azalır; emisyon düşer","Steam falls; emissions drop"]],
+213:[["Ekonomizör çıkışı ile doyma sıcaklığı farkı","Economizer outlet vs saturation temperature"],["Baca ile ortam sıcaklığı farkı","Stack vs ambient temperature"],["Türbin girişi ile çıkışı farkı","Turbine inlet vs outlet temperature"],["Kondenser ile soğutma suyu farkı","Condenser vs cooling water temperature"]],
+214:[["Asit çiy noktasının altında korozyon olur","Corrosion occurs below the acid dew point"],["Baca soğukta donup çatlar","The stack freezes and cracks"],["Egzoz soğuyunca patlayıcı olur","Cooled exhaust becomes explosive"],["Kompresör bu yüzden surge yapar","The compressor surges because of it"]],
+215:[["Aynı yakıttan elektrik ve faydalı ısı","Electricity and useful heat from one fuel"],["İki ayrı santralin yan yana kurulması","Two separate plants built side by side"],["Yalnızca ısı üreten kazan","A boiler producing only heat"],["Güneş ve rüzgârın birlikte kullanımı","Using solar and wind together"]],
+217:[["Egzoz sıcaklığı yüksek kalır","Exhaust temperature stays high"],["Kompresör tamamen durur","The compressor stops completely"],["Yakıt ön ısıtılmış olur","The fuel gets preheated"],["Emisyonlar tamamen sıfırlanır","Emissions drop to zero"]],
+218:[["Kazan ve buhar türbini yavaş ısıtılmalıdır","Boiler and steam turbine must warm slowly"],["Gaz türbini daha ağır ve yavaştır","The gas turbine is heavier and slower"],["Yakıt hattı daha uzundur","The fuel line is longer"],["Jeneratör daha sonra bağlanır","The generator is connected later"]],
+219:[["Büyük ünite gücü, düşük basınç oranı, sağlam yapı","Large unit power, low pressure ratio, robust build"],["Hafif yapı, hızlı kalkış, yüksek basınç oranı","Light build, fast start, high pressure ratio"],["Uçak motorundan türetilmiş, kompakt yapı","Derived from aircraft engines, compact build"],["Yakıtsız, yalnızca buharla çalışma","Runs on steam only, without fuel"]],
+221:[["Her kalkış ısıl yorulma yaratır","Every start causes thermal fatigue"],["Kalkışlar yakıt sistemini temizler","Starts clean the fuel system"],["Kalkış sayısının bakıma etkisi yoktur","Starts have no effect on maintenance"],["Kalkışlar kompresörü yıkar","Starts wash the compressor"]],
+222:[["Sökmeden kamerayla iç inceleme","Internal inspection by camera without disassembly"],["Yağ örneğinin laboratuvar analizi","Laboratory analysis of an oil sample"],["Yataklarda titreşim ölçümü","Vibration measurement at the bearings"],["Bacada emisyon ölçümü","Emissions measurement at the stack"]],
+223:[["Yanma odası ve ilk türbin kademeleri","Combustor and first turbine stages"],["Hava filtresi ve giriş kanalı","Air filter and inlet duct"],["Jeneratör ve uyartım sistemi","Generator and excitation system"],["Yakıt tankı ve pompaları","Fuel tank and pumps"]],
+224:[["İyi ısı iletir ve sürtünme kaybını azaltır","It conducts heat well and cuts windage"],["Hidrojen ek elektrik üretir","Hydrogen generates extra electricity"],["Hidrojen yatakları yağlar","Hydrogen lubricates the bearings"],["Havadan daha ucuz olduğu için","It is cheaper than air"]],
+225:[["Hızlı kalkış ve yük değişimi","Fast start and load changes"],["Hiç yakıt kullanmamaları","They use no fuel"],["Yalnızca gece çalışmaları","They run only at night"],["Hiç durmadan sabit çalışmaları","They run constantly without stopping"]],
+226:[["Dış güç olmadan santrali başlatmak","Starting a plant without outside power"],["Santrali geceleri başlatmak","Starting a plant at night"],["Türbini şebekeden güç alarak başlatmak","Starting the turbine using grid power"],["Kömürle ateşleyerek başlatmak","Starting by firing on coal"]],
+227:[["Sentez gazının kombine çevrimde yakılması","Burning syngas in a combined cycle"],["Kömür tozunun doğrudan türbinde yakılması","Burning coal dust directly in the turbine"],["Nükleer reaktörle buhar üretimi","Making steam with a nuclear reactor"],["Biyokütlenin kazanda doğrudan yakılması","Burning biomass directly in a boiler"]],
+228:[["sCO2 akışkanlı oksi-yakıt çevrimi","An oxy-fuel cycle with sCO2 as working fluid"],["Klasik kömürlü buhar çevrimi","A classical coal steam cycle"],["Hava soğutmalı Otto çevrimi","An air-cooled Otto cycle"],["Helyumlu nükleer Brayton çevrimi","A helium nuclear Brayton cycle"]],
+229:[["Isı çok sıcakta alınıp çok soğukta verilir","Heat is taken in very hot and rejected very cold"],["İki kat yakıt yaktığı için","It burns twice the fuel"],["Kompresörü olmadığı için","It has no compressor"],["Tüm çevrim daha soğuk çalıştığı için","The whole cycle runs cooler"]],
+230:[["Artar","It rises"],["Azalır","It falls"],["Değişmez","It stays the same"],["Önce artar, sonra sıfıra iner","It rises, then drops to zero"]],
+232:[["Geri kazanılabilir ve geri kazanılamaz","Recoverable and non-recoverable"],["Elektriksel ve mekanik","Electrical and mechanical"],["Sıcak bölge ve soğuk bölge","Hot section and cold section"],["Günlük ve mevsimlik","Daily and seasonal"]],
+233:[["Kondenserde","In the condenser"],["Yanma odasında","In the combustor"],["Kompresörde","In the compressor"],["Jeneratörde","In the generator"]],
+234:[["Tüm basınç düşümü statorda olur","All pressure drop occurs in the stator"],["Tüm basınç düşümü rotorda olur","All pressure drop occurs in the rotor"],["Basınç düşümü yarı yarıya paylaşılır","Pressure drop is split half and half"],["Kademede hiç basınç düşümü olmaz","There is no pressure drop in the stage"]],
+235:[["Kanat dizisi yükü ve kanat aralığı","Blade row loading and blade pitch"],["Yakıtın kükürt içeriği","Fuel sulfur content"],["Jeneratörün elektrik verimi","Generator electrical efficiency"],["Bacanın çekiş yüksekliği","Stack draft height"]],
+236:[["Uç duvarlarda ek kayıp ve ısı yükü","Extra loss and heat load at the endwalls"],["Kademe veriminde belirgin artış","A clear rise in stage efficiency"],["Yakıt tüketiminde tasarruf","Savings in fuel consumption"],["Kanat titreşiminin tamamen sönmesi","Blade vibration dying out completely"]],
+237:[["Stator izlerinden gelen periyodik uyarım","Periodic forcing from stator wakes"],["Yağdaki kirlilik parçacıkları","Contaminant particles in the oil"],["Jeneratördeki kısa devre","A short circuit in the generator"],["Kalkış-duruş çevrimleri","Start-stop cycles"]],
+238:[["Sıcaklık ve yükün birlikte çevrimsel değişimi","Combined cyclic change of temperature and load"],["Sabit yükte yalnızca titreşim","Vibration alone at constant load"],["Sıcak gazla kimyasal korozyon","Chemical corrosion by hot gas"],["Elektrik arkının yüzeyi aşındırması","Electric arcing eroding the surface"]],
+239:[["Kalkış-duruşlardaki büyük gerilme değişimleri","Large stress swings in starts and stops"],["Yüksek frekanslı akustik dalgalar","High-frequency acoustic waves"],["Yakıttaki kükürt ve sodyum","Sulfur and sodium in the fuel"],["Ortam havasındaki nem","Humidity in ambient air"]],
+240:[["Inconel 718 gibi nikel esaslı alaşımlar","Nickel-based alloys such as Inconel 718"],["Yüksek mukavemetli alüminyum","High-strength aluminum"],["Sfero dökme demir","Ductile cast iron"],["Karbon fiber plastik kompozit","Carbon-fiber plastic composite"]],
+241:[["Taneler radyal yönde uzanır","Grains run in the radial direction"],["Hiç tane sınırı yoktur","There are no grain boundaries at all"],["Taneler rastgele ve çok küçüktür","Grains are random and very small"],["Taneler çevresel yönde uzanır","Grains run circumferentially"]],
+242:[["Sürünme dayanımını artırmak (≈%3 Re)","To raise creep strength (≈3% Re)"],["Yoğunluğu azaltmak (≈%3 Re)","To lower density (≈3% Re)"],["Isıl iletkenliği düşürmek (≈%30 Re)","To lower thermal conductivity (≈30% Re)"],["Dökümü ucuzlatmak (≈%10 Re)","To make casting cheaper (≈10% Re)"]],
+244:[["Sonradan çözülen seramik maçalarla","With ceramic cores leached out afterwards"],["Dökümden sonra lazerle kesilerek","By laser cutting after casting"],["Tamamen matkapla delinerek","Entirely by drilling"],["Döküm sırasında kendiliğinden oluşarak","Forming by themselves during casting"]],
+246:[["Yüzlerce derece yüksektir","Hundreds of degrees higher"],["Biraz daha düşüktür","Slightly lower"],["Tam olarak aynıdır","Exactly the same"],["Binlerce derece düşüktür","Thousands of degrees lower"]],
+247:[["Uç kaçağını azaltır, titreşimi sönümler","Cuts tip leakage and damps vibration"],["Kanadı hafifletir","Makes the blade lighter"],["Soğutmayı gereksiz kılar","Makes cooling unnecessary"],["Merkezkaç gerilmeyi azaltır","Reduces centrifugal stress"]],
+248:[["Temassız olarak kaçağı azaltmak","Reducing leakage without contact"],["Yağı süzüp temiz tutmak","Filtering the oil clean"],["Rotoru eksenel yönde taşımak","Carrying the rotor axially"],["Jeneratörü soğutmak","Cooling the generator"]],
+250:[["Gerinim toleransı sağlar, dökülmeyi azaltır","Gives strain tolerance and less spallation"],["Elektriği iletip statik yükü boşaltır","Conducts electricity to drain static charge"],["Isıl iletkenliği belirgin artırır","Raises thermal conductivity clearly"],["Kaplamayı daha kalın yapar","Makes the coating thicker"]],
+251:[["Metal sıcaklığı hızla yükselir","Metal temperature rises quickly"],["Kademe verimi belirgin artar","Stage efficiency rises clearly"],["Kanat sıcaklığı değişmez","Blade temperature stays the same"],["Kanat daha da soğur","The blade gets cooler"]],
+254:[["Ses hızı √T ile artar","Sound speed rises with √T"],["Yanma odası ısınınca uzar","The combustor gets longer when hot"],["Basınç sıcaklıkla düşer","Pressure falls with temperature"],["Ses hızı T ile azalır","Sound speed falls with T"]],
+255:[["Bozulmanın enjektörden aleve taşınma süresi","Time for a disturbance to travel from injector to flame"],["Akustik dalganın odayı bir kez dolaşma süresi","Time for a sound wave to cross the chamber once"],["Rotorun bir tam tur dönme süresi","Time for one full rotor revolution"],["Yakıt pompasının tepki süresi","The fuel pump's response time"]],
+256:[["Yakıt debisi dalgalanmasıyla φ dalgalanması","Equivalence-ratio fluctuation from fuel flow fluctuation"],["Jeneratör titreşiminin aleve geçmesi","Generator vibration reaching the flame"],["Ortam sıcaklığının gün içinde değişmesi","Ambient temperature changing during the day"],["Yağ sıcaklığının yükselmesi","Oil temperature rising"]],
+257:[["Taşınım gecikmesini değiştirip fazı kaydırır","Changes the convective delay and shifts the phase"],["Yakıtı ucuzlatıp tüketimi azaltır","Makes fuel cheaper and cuts use"],["Kompresörü yavaşlatıp debiyi düşürür","Slows the compressor and lowers flow"],["Akustik dalgaları tamamen ortadan kaldırır","Removes acoustic waves entirely"]],
+258:[["Sensör geri beslemesiyle yakıtı modüle eder","Modulates fuel using sensor feedback"],["Salınım başlayınca türbini durdurur","Stops the turbine when oscillation starts"],["Yakıtı otomatik olarak değiştirir","Switches the fuel automatically"],["Sensörsüz sabit bir programla çalışır","Runs a fixed program without sensors"]],
+260:[["Çevresel (azimutal) modlar","Circumferential (azimuthal) modes"],["Yalnızca radyal modlar","Radial modes only"],["Yalnızca boyuna modlar","Longitudinal modes only"],["Hiçbir akustik mod","No acoustic modes"]],
+261:[["Aralıklı yerel sönme ve yeniden tutuşma","Intermittent local extinction and re-ignition"],["Alev sabitleşir ve parlaklaşır","The flame steadies and brightens"],["Basınç tamamen sabit kalır","Pressure stays perfectly steady"],["NOx sert biçimde artar","NOx rises sharply"]],
+264:[["Dinamik basınç sensörleriyle","With dynamic pressure sensors"],["Egzoz termokupllarıyla","With exhaust thermocouples"],["Yağ seviye göstergesiyle","With an oil level gauge"],["Elektrik sayacıyla","With an electricity meter"]],
+267:[["Daha yüksek (≈2400 / ≈2225 K)","Higher (≈2400 / ≈2225 K)"],["Daha düşük (≈1900 / ≈2225 K)","Lower (≈1900 / ≈2225 K)"],["Aynı (≈2225 / ≈2225 K)","The same (≈2225 / ≈2225 K)"],["Çok daha yüksek (≈3500 / ≈2225 K)","Much higher (≈3500 / ≈2225 K)"]],
+268:[["Yakın, ≈%10 düşük","Close, ≈10% lower"],["≈10 kat yüksek","≈10 times higher"],["≈3 kat düşük","≈3 times lower"],["≈2 kat yüksek","≈2 times higher"]],
+269:[["Isıl değeri düşüktür, çok daha fazla debi gerekir","Low heating value, much more flow needed"],["Sıvı olduğu için püskürtülmesi gerekir","It is a liquid, so it must be sprayed"],["Hiç yanmadığı için pilot alev gerekir","It does not burn, so a pilot is needed"],["Isıl değeri çok yüksek olduğu için kısılmalıdır","Its heating value is very high, so it is throttled"]],
+270:[["Distilat (motorin)","Distillate (diesel)"],["Kömür tozu","Pulverized coal"],["Odun peleti","Wood pellets"],["Benzin","Gasoline"]],
+271:[["Sıcak korozyon yapar; magnezyumla engellenir","Causes hot corrosion; inhibited with magnesium"],["Yakıtı dondurur; ısıtmayla çözülür","Freezes the fuel; solved by heating"],["Alev hızını artırır; suyla dengelenir","Raises flame speed; offset with water"],["İs yapar; filtreyle tutulur","Makes soot; caught by filters"]],
+275:[["Düşük ısıl değer (≈20 MJ/kg), düşük NOx","Low heating value (≈20 MJ/kg), low NOx"],["Isıl değeri hidrojenden yüksektir","Heating value higher than hydrogen"],["Molekülünde hiç oksijen yoktur","No oxygen in its molecule"],["Yüksek alev sıcaklığı, yüksek NOx","High flame temperature, high NOx"]],
+276:[["Yeşil: elektroliz; mavi: reformlama + CCS","Green: electrolysis; blue: reforming + CCS"],["Yeşil: kömürden; mavi: sudan","Green: from coal; blue: from water"],["Yeşil: reformlama; mavi: elektroliz","Green: reforming; blue: electrolysis"],["İkisi de doğal gazdan, CCS'siz","Both from natural gas, without CCS"]],
+277:[["Hidrojen gevrekleşmesi","Hydrogen embrittlement"],["Paslanmanın tamamen durması","Rust stopping completely"],["Malzemenin şişip yumuşaması","The material swelling and softening"],["Sürünmenin tamamen durması","Creep stopping completely"]],
+278:[["Daha az yakıt gerekir, verim biraz artar","Less fuel needed, efficiency rises slightly"],["Güç yarıya iner","Power halves"],["Alev söner","The flame goes out"],["Daha çok yakıt gerekir, verim düşer","More fuel needed, efficiency falls"]],
+279:[["Korozyon ve SO2 emisyonu","Corrosion and SO2 emissions"],["Isıl değerin aşırı artması","An excessive rise in heating value"],["Alevin aşırı soğuması","The flame cooling too much"],["Ek CO2 tutulması","Extra CO2 capture"]]
+});
+for(const k in FIX)QB[k].a=FIX[k];
+
+// Doğru cevabın tek başına en uzun şık olmaması için birer çeldirici, doğru cevaptan daha uzun ve inandırıcı biçimde yeniden yazıldı.
+const FIX3={
+0:[1,["İki izotermal + iki izentropik (Carnot gibi)","Two isothermal + two isentropic (like Carnot)"]],
+1:[3,["Türbin giriş sıcaklığı ve hava debisi","Turbine inlet temperature and air mass flow"]],
+3:[3,["Gaz türbinleri daha düşük devirde döndüğü için daha çok kademe gerekir","Gas turbines turn slower, so they need many more stages"]],
+4:[2,["rp = Tmax / Tmin (sıcaklık oranının kendisi)","rp = Tmax / Tmin (the temperature ratio itself)"]],
+10:[2,["0 °C, 1,013 bar, kuru hava (normal koşullar)","0 °C, 1.013 bar, dry air (normal conditions)"]],
+16:[3,["Yanma odasında alevin akışla sürüklenip tamamen sönmesi","The flame being swept downstream and fully blown out"]],
+18:[2,["Yakıtı ön ısıtma ve yakıt hattına filtre takılması","Preheating fuel and fitting filters in the fuel line"]],
+21:[2,["Kademenin toplam basınç oranının rotor payını","The rotor's share of the stage total pressure ratio"]],
+22:[3,["Hiçbir koşulda surge yaşamaması ve haritasının geniş olması","Never surging and having a very wide map"]],
+23:[3,["Rotorun yatakta sıkışıp aniden durması","The rotor seizing in its bearing and stopping suddenly"]],
+25:[2,["Güç – zaman, kalkış ve yük alma basamaklarıyla","Power vs time, with start-up and loading steps"]],
+26:[1,["Yakıt debisini akış ölçer olmadan doğrudan hesaplamak için","To compute fuel flow directly without a flow meter"]],
+28:[1,["Yakıt türü ve türbin çıkışındaki egzoz sıcaklığı","Fuel type and the exhaust temperature at turbine exit"]],
+29:[2,["Difüzör, alev tutucu, lüle ve türbin girişi","Diffuser, flame holder, nozzle and turbine inlet"]],
+30:[2,["Yakıtı soğutup alev hızını akış hızına eşitleyerek","By cooling the fuel until flame speed matches flow speed"]],
+33:[3,["Akış Mach sayısı 1'e ulaşır ve alev boğulur","Flow Mach number reaches 1 and chokes the flame"]],
+34:[3,["Kompresörde akışın geri dönüp yanma odasına ulaşması","Flow reversing in the compressor and reaching the combustor"]],
+35:[3,["Yarısı kadar; alev daha uzun ve emisyonlar azalır","About half; the flame is longer and emissions fall"]],
+36:[3,["Egzoz gazının su ve asit çiy noktasını","The water and acid dew point of the exhaust gas"]],
+39:[1,["Daha çok is üretip alevin ışınımla ısı aktarımını artırmak","Making more soot to boost radiative heat transfer"]],
+42:[2,["Yüksek is ve CO2 emisyonu ile koklaşma eğilimi","High soot and CO2 emissions and a tendency to coke"]],
+46:[1,["Fan çapının çekirdek (core) çapına oranı","Fan diameter divided by core diameter"]],
+48:[2,["Daha yüksek verim; ek yakıt ve maliyet gerektirmez","Higher efficiency; needs no extra fuel or cost"]],
+51:[2,["Uçak motorlarının egzozuyla çalışan buhar türbini","A steam turbine driven by aircraft engine exhaust"]],
+52:[2,["Toplam itkinin motorun kalkış ağırlığına oranı","Total thrust divided by engine take-off weight"]],
+55:[3,["Egzozu katalizörle arıtıp NOx'i baca öncesinde tutmak","Treating the exhaust with a catalyst before the stack"]],
+56:[2,["NOx değişmez, yalnızca CO ve yanmamış yakıt düşer","NOx is unchanged; only CO and unburned fuel fall"]],
+57:[3,["Egzozu soğutup NOx'i yoğuşturarak sıvı olarak ayırır","Cools the exhaust so NOx condenses and is drained off"]],
+58:[3,["NOx kısmi yükte arttığı için CO de onunla birlikte artar","NOx rises at part load, so CO rises along with it"]],
+59:[1,["Her ikisi de artar, çünkü yanma yavaşlar","Both rise, because combustion slows"]],
+62:[2,["kW başına gram (g/kW), ıslak bazda","Grams per kW (g/kW), on a wet basis"]],
+63:[3,["İçerdiği azot yanma sırasında CO2 oluşumunu bastırır","Its nitrogen suppresses CO2 formation during combustion"]],
+64:[1,["Hidrojen molekülü azot taşıdığı için yakıt kaynaklı NOx oluşur","The hydrogen molecule carries nitrogen, forming fuel NOx"]],
+67:[2,["Baca gazının ulaşabildiği en yüksek sıcaklık değeri","The highest temperature the stack gas can reach"]],
+68:[2,["Yakıt gerektirmedikleri ve hiç bakım istemedikleri için","They need no fuel and no maintenance"]],
+69:[1,["Yakıt doğrudan türbin kanatlarına püskürtülüp ateşlenerek","Fuel is sprayed onto the turbine blades and lit"]],
+72:[1,["Uçağa takılıp uçuş yapan ilk turbojet motoru olması","Being the first turbojet engine fitted to a flying aircraft"]],
+78:[1,["Isı iletimini artırıp kanadın iç soğutmasını güçlendirmek","Raising heat conduction to boost internal blade cooling"]],
+79:[1,["Daha ucuzdur ve döküm süresi çok kısadır","They are cheaper and much quicker to cast"]],
+82:[2,["Egzoz difüzörü ve bacanın giriş bölümü","The exhaust diffuser and the stack inlet section"]],
+83:[2,["Tek başına su buharı ve yüksek sıcaklıktaki hava","Water vapor alone, together with hot air"]],
+84:[1,["Verimi her koşulda artırır, çünkü türbin soğur","It always raises efficiency, because the turbine runs cooler"]],
+87:[2,["Kompresörleri olmadığı için akış hiç sönümlenmez","They have no compressor, so flow is never damped"]],
+88:[3,["Egzozu kısmen kapatıp yanma odası basıncını yükseltmek","Partly blocking the exhaust to raise combustor pressure"]],
+89:[3,["Kanat sayısını rotor devrine ve kademe yüküne","Blade count to rotor speed and stage loading"]],
+91:[1,["Yaklaşık yarısı (≈25 / ≈50 MJ/kg), çünkü çok hafiftir","About half (≈25 / ≈50 MJ/kg), because it is so light"]],
+93:[3,["İs, uçucu kül ve az miktarda karbon monoksit","Soot, fly ash and a little carbon monoxide"]],
+94:[1,["Alevi tamamen söndürür, çünkü azot oranı artar","It extinguishes the flame, as the nitrogen share rises"]],
+95:[3,["Egzoz sıcaklığını her yükte sabit tutabilmek için","To keep exhaust temperature constant at every load"]],
+96:[2,["Oda sıcaklığında sıvı hâlde depolanıp taşındığı için","Because it is stored and carried as a liquid at room temperature"]],
+97:[3,["CO2 emisyonunun ve baca sıcaklığının artması","CO2 emissions and stack temperature rising"]],
+98:[3,["Kompresör çevreye ısı kaybettiği için işi küçük kalır","The compressor loses heat to the surroundings, so its work stays small"]],
+103:[3,["Türbinde gaz hızı daha yüksek olduğu için cp artar","Gas velocity is higher in the turbine, which raises cp"]],
+110:[2,["Buhar yalnızca NOx'i artırır, güce katkısı olmaz","Steam only raises NOx and adds no power"]],
+111:[2,["Havayla açık çevrimde çalışır ve kapalı devre gerekmez","It runs open-cycle on air and needs no closed loop"]],
+112:[1,["Otto çevrimi (sabit hacimde ısı alma)","The Otto cycle (heat addition at constant volume)"]],
+114:[3,["Etkisizdir, çünkü kayıplar yalnızca gürültüyü değiştirir","No effect, because the losses only change noise"]],
+122:[1,["Kanat uç hızını (U ≲ 300 m/s) ve gerilmeyi","Blade tip speed (U ≲ 300 m/s) and stress"]],
+124:[3,["Jeneratörün uyartım akımını ve güç faktörünü ayarlamak","Setting the generator excitation current and power factor"]],
+125:[1,["Kökte göreli akış süpersonik, uçta ses altıdır","Relative flow supersonic at the hub, subsonic at the tip"]],
+127:[2,["Tahrik kayışının kasnakta kayıp enerji kaybettirmesi","A drive belt slipping on its pulley and wasting energy"]],
+130:[1,["Yaklaşık 10, tıpkı bir santrifüj kademe gibi","About 10, just like a centrifugal stage"]],
+131:[2,["Türbine giden havayı soğutup türbin girişini korumak için","To cool the air going to the turbine and protect its inlet"]],
+132:[2,["Yakıt tankındaki rezerv ile acil durum yakıt miktarı","The fuel tank reserve and the emergency fuel quantity"]],
+137:[3,["Kompresörün boğulduğu ve debinin artmadığı hız","The speed at which the compressor chokes and flow stops rising"]],
+138:[2,["Jeneratörü soğutmak ve sargıları korumak","To cool the generator and protect its windings"]],
+143:[1,["Teğetsel hız / (ses hızı × eksenel hız × yoğunluk)","Tangential velocity / (sound speed × axial velocity × density)"]],
+145:[3,["Buhar kazanı, kızdırıcı ve yoğuşturucu","Steam boiler, superheater and condenser"]],
+148:[1,["Çap zamanla doğrusal artar, çünkü damla şişer","Diameter grows linearly as the droplet swells"]],
+149:[1,["Daha ucuzdur ama daha ağır ve daha kırılgandır","Cheaper, but heavier and more brittle"]],
+150:[2,["Hiç yakıt enjektörüne ve ateşleyiciye gerek olmaması","Needing no fuel injectors or igniters at all"]],
+152:[3,["Kompresör irtifada çok hızlı dönüp alevi söndürür","The compressor spins too fast at altitude and blows out the flame"]],
+153:[2,["Aksi hâlde kompresör surge yapar ve akış geri döner","Otherwise the compressor surges and the flow reverses"]],
+156:[3,["Isı iletim hızını kütle yayınım hızıyla","The rate of heat conduction with the rate of mass diffusion"]],
+157:[2,["Acil durumda türbini hızla durdurup yakıtı kesmek","Shutting the turbine down fast and cutting fuel in emergencies"]],
+158:[1,["Yakıtı soğutur; bedeli yoktur ve emisyonu değiştirmez","Cools the fuel; costs nothing and leaves emissions unchanged"]],
+160:[2,["Kök bölgesi seramikten yapıldığı için ısıya dayanmaz","The root is ceramic and cannot take heat"]],
+163:[3,["Lüle çıkış alanı başına düşen itki","Thrust per unit nozzle exit area"]],
+165:[2,["Lüleden önce havayı soğutup jet hızını artırmak","Cooling the air before the nozzle to raise jet velocity"]],
+167:[2,["Yalnızca ıraksak lüle (genişleyen kesitli)","A divergent-only nozzle (widening section)"]],
+170:[3,["Türbin, dişli kutusunun yağıyla soğutulur","The turbine is cooled by the gearbox oil"]],
+172:[1,["Kanat ve gövde yüzeyindeki sürtünme kuvveti","The friction force on wing and fuselage surfaces"]],
+177:[3,["Türbin kanatlarını soğutup egzoz sıcaklığını düşürür","It cools the turbine blades and lowers exhaust temperature"]],
+184:[2,["Yakıtı soğutmak ve lüle malzemesini korumak için","To cool the fuel and protect the nozzle material"]],
+185:[2,["Kompresör rölantide durduğu için hava gelmez","The compressor stops at idle, so no air arrives"]],
+186:[3,["Alev hızına ve yanma odası basıncına","Flame speed and combustor pressure"]],
+187:[2,["Girişten emilen kum taneleri ve toz","Sand grains and dust drawn in at the inlet"]],
+194:[1,["Basınçla azalır, çünkü alev kısalır","It falls with pressure, as the flame shortens"]],
+197:[2,["Metan ozon tabakasını onarıp güneş ışınımını azaltır","Methane repairs the ozone layer and cuts solar radiation"]],
+198:[3,["NOx'in katalizörde tekrar amonyağa dönüşmesi","NOx turning back into ammonia on the catalyst"]],
+199:[2,["SO2'yi katalizör yüzeyinde tutup sülfata çevirir","Traps SO2 on the catalyst and turns it into sulfate"]],
+200:[2,["Kompresörü katalizörle değiştirip sıkıştırma işini azaltmak","Replacing the compressor with a catalyst to cut compression work"]],
+201:[3,["Sıfır; DLN NOx oluşumunu tamamen engeller","Zero; DLN prevents NOx formation completely"]],
+202:[1,["Daha sıcak ve kısa alev, daha hızlı yanma","A hotter, shorter flame and faster burning"]],
+203:[1,["Yakıt debisini artırıp karışımı zenginleştirerek","By raising fuel flow to enrich the mixture"]],
+205:[2,["Hiçbir iklim etkisi yoktur, çünkü hemen yıkanıp düşer","No climate effect, because it washes out at once"]],
+206:[2,["Egzozdaki oksijen hidrojen varken ölçülemediği için düzeltme yapılamaz","Exhaust oxygen cannot be measured with hydrogen, so no correction is possible"]],
+207:[1,["Daha az yakıt yaktıkları için alevleri daha uzun ve sıcaktır","They burn less fuel, so their flames are longer and hotter"]],
+208:[2,["Su ve buhar püskürtme ile egzoz seyreltmesi","Water and steam injection with exhaust dilution"]],
+210:[2,["Baca gazı sıcaklığını yükseltip asit korozyonunu önlemek","Raising stack gas temperature to prevent acid corrosion"]],
+211:[3,["Buhar azalır ama emisyonlar ve yakıt tüketimi düşer","Steam falls, but emissions and fuel use drop"]],
+212:[2,["Aynı, yani GT ve ST güçleri eşittir","The same: GT and ST power are equal"]],
+213:[1,["Baca gazı ile ortam havası arasındaki sıcaklık farkı","The temperature gap between stack gas and ambient air"]],
+214:[1,["Baca soğukta donup çatlar ve çekiş azalır","The stack freezes and cracks, and draft falls"]],
+218:[2,["Yakıt hattı daha uzun olduğu için yakıt geç ulaşır","The fuel line is longer, so fuel arrives late"]],
+219:[3,["Yakıt kullanmadan yalnızca buharla çalışan kompakt yapı","A compact build that runs on steam only, without fuel"]],
+223:[3,["Yakıt tankı, pompaları ve yakıt hattı vanaları","Fuel tank, pumps and fuel line valves"]],
+224:[2,["Hidrojen yatakları yağlayıp sürtünmeyi tamamen kaldırır","Hydrogen lubricates the bearings and removes friction"]],
+228:[2,["Hava soğutmalı, benzinle çalışan Otto çevrimi","An air-cooled Otto cycle running on gasoline"]],
+229:[2,["Kompresörü olmadığı için sıkıştırma işi harcanmaz","It has no compressor, so no compression work is spent"]],
+232:[3,["Günlük ve mevsimlik (ortam sıcaklığına göre)","Daily and seasonal (by ambient temperature)"]],
+235:[1,["Yakıtın kükürt içeriği ve sıcak korozyon riski","Fuel sulfur content and hot corrosion risk"]],
+237:[3,["Kalkış-duruş çevrimlerindeki büyük ısıl gerilmeler","Large thermal stresses in start-stop cycles"]],
+238:[1,["Sabit yükte ve sabit sıcaklıkta yalnızca titreşim","Vibration alone at constant load and temperature"]],
+239:[3,["Ortam havasındaki nem ve tuzun yol açtığı korozyon","Corrosion caused by humidity and salt in ambient air"]],
+240:[2,["Sfero dökme demir ve düşük alaşımlı çelik","Ductile cast iron and low-alloy steel"]],
+242:[1,["Yoğunluğu azaltıp kanadı hafifletmek (≈%3 Re)","To lower density and lighten the blade (≈3% Re)"]],
+243:[1,["Kaynakla birleştirilmiş sac parçalardan","From sheet-metal parts joined by welding"]],
+246:[2,["Tam olarak aynıdır, bu yüzden soğutma gerekmez","Exactly the same, so no cooling is needed"]],
+247:[1,["Kanadı hafifletir ve merkezkaç yükünü azaltır","Makes the blade lighter and cuts centrifugal load"]],
+248:[3,["Jeneratörü soğutup yağ kaçağını artırmak","Cooling the generator while increasing oil leakage"]],
+250:[3,["Kaplamayı daha kalın yapıp ısıl iletkenliği artırır","Makes the coating thicker and raises its thermal conductivity"]],
+251:[3,["Kanat daha da soğur, çünkü gaz akışı artar","The blade gets cooler, because gas flow rises"]],
+256:[3,["Yağ sıcaklığının yükselip yatakların titreşmesi","Oil temperature rising and bearings starting to vibrate"]],
+257:[1,["Yakıtı ucuzlatıp tüketimi ve maliyeti azaltır","Makes fuel cheaper and cuts consumption and cost"]],
+258:[2,["Yakıtı otomatik olarak daha düşük ısıl değerliye değiştirir","Automatically switches to a lower heating value fuel"]],
+260:[3,["Hiçbir akustik mod; halka geometri sesi söndürür","No acoustic modes; the ring geometry damps all sound"]],
+261:[3,["NOx sert biçimde artar ve alev sararır","NOx rises sharply and the flame turns yellow"]],
+264:[3,["Elektrik sayacı ve jeneratör çıkış gücüyle","With the electricity meter and generator output"]],
+268:[2,["≈3 kat düşük, çünkü yoğunluğu çok azdır","≈3 times lower, because its density is so low"]],
+269:[2,["Hiç yanmadığı için sürekli bir pilot alev gerekir","It does not burn, so a constant pilot flame is needed"]],
+271:[3,["İs yapar; bacadaki torba filtreyle tutulur","Makes soot; caught by a bag filter in the stack"]],
+275:[2,["Molekülünde hiç oksijen yoktur ve alevi çok sıcaktır","No oxygen in its molecule, and its flame is very hot"]],
+276:[1,["Yeşil: kömürden gazlaştırma; mavi: sudan doğrudan","Green: coal gasification; blue: directly from water"]],
+278:[2,["Alev söner, çünkü sıcak gaz tutuşmaz","The flame goes out, because hot gas will not ignite"]]
+};
+for(const k in FIX3){const [j,v]=FIX3[k];QB[k].a[j]=v}
+
 // ---------------------------------------------------------------- data
 // Kongre yılları ve şehirleri: ASME Turbo Expo geçmiş listesi (1956–2020) ve ASME etkinlik sayfaları (2021–2026).
 const CONF=[[1956,'Washington, D.C.','us'],[1957,'Detroit','us'],[1958,'Washington, D.C.','us'],[1959,'Cincinnati','us'],[1960,'Houston','us'],[1961,'Washington, D.C.','us'],[1962,'Houston','us'],[1963,'Los Angeles','us'],[1964,'Houston','us'],[1965,'Washington, D.C.','us'],[1966,'Zürich','ch'],[1967,'Houston','us'],[1968,'Washington, D.C.','us'],[1969,'Cleveland','us'],[1970,'Brussels','be'],[1971,'Houston','us'],[1972,'San Francisco','us'],[1973,'Washington, D.C.','us'],[1974,'Zürich','ch'],[1975,'Houston','us'],[1976,'New Orleans','us'],[1977,'Philadelphia','us'],[1978,'London','uk'],[1979,'San Diego','us'],[1980,'New Orleans','us'],[1981,'Houston','us'],[1982,'London','uk'],[1983,'Phoenix','us'],[1984,'Amsterdam','nl'],[1985,'Houston','us'],[1986,'Düsseldorf','de'],[1987,'Anaheim','us'],[1988,'Amsterdam','nl'],[1989,'Toronto','ca'],[1990,'Brussels','be'],[1991,'Orlando','us'],[1992,'Cologne','de'],[1993,'Cincinnati','us'],[1994,'The Hague','nl'],[1995,'Houston','us'],[1996,'Birmingham','uk'],[1997,'Orlando','us'],[1998,'Stockholm','se'],[1999,'Indianapolis','us'],[2000,'Munich','de'],[2001,'New Orleans','us'],[2002,'Amsterdam','nl'],[2003,'Atlanta','us'],[2004,'Vienna','at'],[2005,'Reno','us'],[2006,'Barcelona','es'],[2007,'Montreal','ca'],[2008,'Berlin','de'],[2009,'Orlando','us'],[2010,'Glasgow','uk'],[2011,'Vancouver','ca'],[2012,'Copenhagen','dk'],[2013,'San Antonio','us'],[2014,'Düsseldorf','de'],[2015,'Montreal','ca'],[2016,'Seoul','kr'],[2017,'Charlotte','us'],[2018,'Oslo','no'],[2019,'Phoenix','us'],[2020,'virtual','v'],[2021,'virtual','v'],[2022,'Rotterdam','nl'],[2023,'Boston','us'],[2024,'London','uk'],[2025,'Memphis','us'],[2026,'Milan','it']];
@@ -1222,6 +1556,7 @@ function pickQ(li,review){
  if(!pool.length){QB.forEach((q,i)=>{if(topics.includes(q.t))QS.used.delete(i)});pool=QB.filter(q=>topics.includes(q.t))}
  let p2=pool.filter(q=>q.d===want);if(!p2.length)p2=pool;
  const q=p2[Math.floor(Math.random()*p2.length)];QS.used.add(QB.indexOf(q));return q}
+function askChain(n,src,done){if(n<=0){done();return}askQ(src,false,()=>{if(G.state==='play')askChain(n-1,src,done)})}
 function askQ(src,review,cb){
  const q=pickQ(G.li,review);QS.open=true;QS.answered=false;keys.l=keys.r=keys.j=false;
  document.getElementById('qSrc').textContent=tr2(S.src[src]);
@@ -1269,7 +1604,7 @@ function startLevel(li){
 }
 function genRun(L,li){
  const w=L.w;let x=0,y=290;L.segs.push({x0:-200,x1:420,y});x=420;
- const len=2600+w*200;const gmin=50+w*6,gmax=80+w*8;
+ const len=2600+w*200;const gmin=48+w*5,gmax=72+w*6;
  while(x<len){const gap=R(gmin,gmax);x+=gap;const sw=R(230,470);y=clamp(y+RI(-26,26),250,305);L.segs.push({x0:x,x1:x+sw,y});x+=sw}
  x+=R(gmin,gmax);L.segs.push({x0:x,x1:x+700,y:290});L.len=x+260;
  L.gate={x:x+300,y:290-96,w:26,h:96,open:false,op:0,asked:false};
@@ -1298,7 +1633,7 @@ function genFly(L,li){
  P.x=100;P.y=170;P.vx=2.3+w*.15;P.inv=90;G.stats.bladesTot=L.cells.length;
 }
 function genBike(L,li){const w=L.w;L.len=4400+w*200;let x=-200;const y=290;
- while(x<L.len){const sl=R(420,780);L.segs.push({x0:x,x1:x+sl,y});if(x>300){const nb=RI(0,2);for(let k=0;k<nb;k++)L.bars.push({x:x+R(120,sl-120),h:R(14,22)});for(let k=0;k<4;k++)L.blades.push({x:x+60+k*26,y:y-34,got:false})}
+ while(x<L.len){const sl=R(420,780);L.segs.push({x0:x,x1:x+sl,y});if(x>300){const nb=RI(0,2);let bx=x+R(120,200);for(let k=0;k<nb&&bx<x+sl-120;k++){L.bars.push({x:bx,h:R(14,22)});bx+=R(150,260)}for(let k=0;k<4;k++)L.blades.push({x:x+60+k*26,y:y-34,got:false})}
   x+=sl;const gap=R(56,86);if(x<L.len){L.blades.push({x:x+gap/2-6,y:y-100,got:false})}x+=gap}
  const last=L.segs[L.segs.length-1];last.x1+=700;L.bars=L.bars.filter(b=>b.x<last.x0);
  [.25,.5,.75].forEach(f=>{let sx=L.len*f;const s=L.segs.find(s=>sx>=s.x0+40&&sx<=s.x1-40)||L.segs.find(s=>s.x0>sx);sx=Math.max(sx,s.x0+60);L.bars=L.bars.filter(b=>Math.abs(b.x-sx)>90);L.signs.push({x:sx,y:s.y,done:false})});
@@ -1349,9 +1684,9 @@ function update(){
      if(P.x+P.w/2<s.x0+8)P.x=s.x0-P.w+1;else if(P.x+P.w/2>s.x1-8)P.x=s.x1-1}}}
  for(const p of L.plats){if(P.vy>=0&&P.x+P.w>p.x&&P.x<p.x+p.w&&oy+P.h<=p.y+1&&P.y+P.h>=p.y){P.y=p.y-P.h;P.vy=0;P.on=true}}
  for(const b of solids){if(hit(P,b)){if(P.vy>0&&oy+P.h<=b.y+1){P.y=b.y-P.h;P.vy=0;P.on=true}else if(P.vy<0&&oy>=b.y+b.h-1){P.y=b.y+b.h;P.vy=.5;if(b.bump!==undefined&&!b.used){b.used=true;b.bump=10;askQ('box',false,()=>{})}}}}
- if(P.on){P.fuel=Math.min(70,P.fuel+2);P.safe={x:P.x,y:P.y}}
+ if(P.on){P.fuel=Math.min(70,P.fuel+2);const ss=L.segs.find(s=>P.x+P.w/2>=s.x0&&P.x+P.w/2<=s.x1);if(ss)P.safe={x:clamp(P.x,ss.x0+12,ss.x1-70),y:ss.y-P.h}}
  if(Math.abs(P.vx)>.3&&P.on)P.anim+=Math.abs(P.vx)*.12;
- if(P.y>H+40){if(L.kind==='boss'){P.y=250}else{hurt();if(G.state!=='play')return;P.x=P.safe.x;P.y=P.safe.y-4;P.vx=P.vy=0}}
+ if(P.y>H+40){if(L.kind==='boss'){P.y=250}else{hurt();if(G.state!=='play')return;P.x=P.safe.x;P.y=P.safe.y-4;P.vx=P.vy=0;P.inv=Math.max(P.inv,100);L.camX=Math.min(L.camX,Math.max(0,P.x-W*.35))}}
  if(L.kind==='run')updRun(L);else updBoss(L);
  // robot
  const tx_=P.x-22*P.face,ty_=P.y-8+Math.sin(G.t*.08)*3;ROBO.x+=(tx_-ROBO.x)*.08;ROBO.y+=(ty_-ROBO.y)*.1;if(ROBO.say>0)ROBO.say--;if(ROBO.say2>0)ROBO.say2--;robotAssist(L);
@@ -1385,7 +1720,7 @@ function updRun(L){
  meteors(L,true);
  // gate
  const g=L.gate;if(g.open){g.op=Math.min(1,g.op+.03);keys.l=keys.r=keys.j=false;P.vx=0;const tx_=g.x+13-P.w/2;if(Math.abs(P.x-tx_)>1.6){P.face=tx_>P.x?1:-1;P.x+=P.face*1.6;P.anim+=.2}else{P.x=tx_;P.face=1;if(P.on){L.inT=(L.inT||0)+1;if(L.inT===55&&!L.done){L.done=true;completeLevel()}}}}
- else if(!g.asked&&P.x+P.w>=g.x-2){g.asked=true;askQ('gate',false,ok=>{if(ok){g.open=true;SFX.gate()}else{setTimeout(()=>{g.asked=false},200);P.x-=30}})}
+ else if(!g.asked&&P.x+P.w>=g.x-2){g.asked=true;const miss=Math.max(0,3-G.stats.asked-(L.missDone?99:0));L.missDone=true;askChain(miss,'gate',()=>askQ('gate',false,ok=>{if(ok){g.open=true;SFX.gate()}else{setTimeout(()=>{g.asked=false},200);P.x-=30}}))}
 }
 function meteors(L,ground){
  const w=L.w;L.metT--;
@@ -1423,7 +1758,7 @@ function updFly(L){
  updHunters(L,box);
  updEshots(L,box);
  ROBO.x+=((P.x-6)-ROBO.x)*.15;ROBO.y+=((P.y-16+Math.sin(G.t*.1)*3)-ROBO.y)*.15;if(ROBO.say>0)ROBO.say--;if(ROBO.say2>0)ROBO.say2--;robotAssist(L);
- const g=L.gate;if(!g.asked&&P.x+30>=g.x-40){g.asked=true;askQ('hangar',false,ok=>{g.open=true})}
+ const g=L.gate;if(!g.asked&&P.x+30>=g.x-40){g.asked=true;askChain(Math.max(0,3-G.stats.asked),'hangar',()=>askQ('hangar',false,ok=>{g.open=true}))}
  if(g.open&&g.x+3-P.x<1){L.inT=(L.inT||0)+1;if(L.inT===45&&!L.done){L.done=true;completeLevel()}}
  if(g.open)g.op=Math.min(1,g.op+.04);
  if(P.x>g.x-40&&!g.open)P.x=g.x-40;
@@ -1432,7 +1767,7 @@ function updFly(L){
 function robotFollow(dx,dy,k){ROBO.x+=((P.x+dx)-ROBO.x)*k;ROBO.y+=((P.y+dy+Math.sin(G.t*.1)*3)-ROBO.y)*k;if(ROBO.say>0)ROBO.say--;if(ROBO.say2>0)ROBO.say2--}
 function stepParts(){parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g||0;return --p.life>0})}
 function updBubbles(L){for(const u of L.bubbles){if(u.dead){u.dead++;continue}u.t++;
-  if(u.patrol){u.x=u.cx+Math.sin(u.t*.013)*120;u.y=u.y0+Math.max(0,Math.sin(u.t*.021))*70}else{u.x+=u.vx;u.y=u.y0+Math.sin(u.t*.06)*8}
+  if(u.patrol){u.x=u.cx+Math.sin(u.t*.013)*120;u.y=Math.min(232,u.y0+Math.max(0,Math.sin(u.t*.021))*70)}else{u.x+=u.vx;u.y=u.y0+Math.sin(u.t*.06)*8}
   if(hit(P,{x:u.x-16,y:u.y-8,w:32,h:14})){if(P.vy>0&&P.y+P.h<u.y+4){u.dead=1;P.vy=-4.5;addScore(20);burst(u.x,u.y,'#ffcf7a',12);SFX.blade()}else hurt()}}
  L.bubbles=L.bubbles.filter(u=>u.dead<25&&(u.patrol||u.x>L.camX-60))}
 function updHunters(L,box){for(const h of L.hunters){if(h.dead){h.dead++;continue}h.t++;
