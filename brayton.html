@@ -758,7 +758,7 @@ function updRun(L){
  // meteors
  meteors(L,true);
  // gate
- const g=L.gate;if(g.open){g.op=Math.min(1,g.op+.03);if(P.x>g.x+40&&!L.done){L.done=true;setTimeout(completeLevel,400)}}
+ const g=L.gate;if(g.open){g.op=Math.min(1,g.op+.03);keys.l=keys.r=keys.j=false;P.vx=0;const tx_=g.x+13-P.w/2;if(Math.abs(P.x-tx_)>1.6){P.face=tx_>P.x?1:-1;P.x+=P.face*1.6;P.anim+=.2}else{P.x=tx_;P.face=1;if(P.on){L.inT=(L.inT||0)+1;if(L.inT===55&&!L.done){L.done=true;completeLevel()}}}}
  else if(!g.asked&&P.x+P.w>=g.x-2){g.asked=true;askQ('gate',false,ok=>{if(ok){g.open=true;SFX.gate();addScore(200)}else{setTimeout(()=>{g.asked=false},200);P.x-=30}})}
 }
 function meteors(L,ground){
@@ -776,7 +776,7 @@ function updFly(L){
  if(keys.j){P.vy-=.36;P.jet=true}else P.jet=false;
  P.vy+=.18;P.vy*=.97;P.vy=clamp(P.vy,-3.6,3.6);
  let sp=2.3+L.w*.15;if(keys.r)sp+=.6;if(keys.l)sp-=.6;
- if(QS.open)sp=0;P.x+=sp;P.y+=P.vy;
+ if(QS.open)sp=0;if(L.gate.open){const tg=L.gate.x+3;sp=Math.max(0,Math.min(sp,(tg-P.x)*.06+.15));if(tg-P.x<=.6){sp=0;P.x=tg}P.vy*=.8;P.y+=(170-P.y)*.05}P.x+=sp;P.y+=P.vy;
  if(P.y<32){P.y=32;P.vy=0}if(P.y>318-P.h){P.y=318-P.h;P.vy=-1.2}
  L.camX=P.x-110;
  const box={x:P.x+2,y:P.y+4,w:30,h:14};
@@ -795,7 +795,8 @@ function updFly(L){
  L.drones=L.drones.filter(d=>d.dead<25&&d.x>L.camX-60);
  updEshots(L,box);
  ROBO.x+=((P.x-6)-ROBO.x)*.15;ROBO.y+=((P.y-16+Math.sin(G.t*.1)*3)-ROBO.y)*.15;if(ROBO.say>0)ROBO.say--;if(ROBO.say2>0)ROBO.say2--;robotAssist(L);
- const g=L.gate;if(!g.asked&&P.x+30>=g.x-40){g.asked=true;askQ('hangar',false,ok=>{g.open=true;addScore(ok?200:0);setTimeout(completeLevel,700)})}
+ const g=L.gate;if(!g.asked&&P.x+30>=g.x-40){g.asked=true;askQ('hangar',false,ok=>{g.open=true;addScore(ok?200:0)})}
+ if(g.open&&g.x+3-P.x<1){L.inT=(L.inT||0)+1;if(L.inT===45&&!L.done){L.done=true;completeLevel()}}
  if(g.open)g.op=Math.min(1,g.op+.04);
  if(P.x>g.x-40&&!g.open)P.x=g.x-40;
  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g||0;return --p.life>0});
@@ -916,14 +917,15 @@ function drawLM(id,x,by,c){
  }}
 function drawCity(L,camX){const C=L.city;if(!C)return;const c=CITYCOL[L.w],lm=CITY[G.li].lm,off=camX*.22,by=300;
  const hz=cx.createLinearGradient(0,150,0,300);hz.addColorStop(0,'rgba(14,12,32,0)');hz.addColorStop(1,'rgba(14,12,32,.45)');cx.fillStyle=hz;cx.fillRect(0,150,W,150);
+ // maglev rail and train: muted, behind the skyline
+ cx.globalAlpha=.55;rectP(0,by-80,W,2,c.m);for(let px=-((off*1.6)%110);px<W;px+=110)rectP(px,by-78,2,78,c.b);
+ {const tl=W+600,tx_=((G.t*1.3-off*1.6)%tl+tl)%tl-300;poly([tx_,by-88,tx_+110,by-88,tx_+120,by-84,tx_+110,by-81,tx_,by-81],c.m);rectP(tx_,by-88,110,1,c.h);cx.fillStyle=c.w;cx.globalAlpha=.3;for(let k=8;k<104;k+=10)cx.fillRect(tx_+k,by-86,5,2)}
+ cx.globalAlpha=1;
  for(const tw of C.tw){const x=tw.x-off;if(x>W+40||x+tw.w<-40)continue;cx.globalAlpha=.85;futTower(x,by,tw.w,tw.h,tw.k,c,tw.s)}cx.globalAlpha=1;
  for(const s of C.slots){const x=s-off;if(x<-320||x>W+320)continue;lm.forEach((id,i)=>drawLM(id,x+(i?(lm.length===2?200:0):0)-(lm.length===2?60:0),by,c));
   // space-age additions: glass domes and sky tubes
   cx.fillStyle='rgba(79,209,197,.16)';cx.beginPath();cx.arc(x-170,by,34,Math.PI,0);cx.fill();cx.strokeStyle='rgba(79,209,197,.5)';cx.lineWidth=1;cx.stroke();
   futTower(x+300,by,22,168,1,c,s);futTower(x+330,by,16,120,3,c,s+3);lineP([x+311,by-140,x+338,by-110],'rgba(79,209,197,.6)',2)}
- // maglev rail and train
- rectP(0,by-24,W,3,c.h);for(let px=-((off*1.6)%90);px<W;px+=90)rectP(px,by-22,3,22,c.m);
- const tl=W+600,tx_=((G.t*3.2-off*1.6)%tl+tl)%tl-300;poly([tx_,by-34,tx_+120,by-34,tx_+132,by-29,tx_+120,by-25,tx_,by-25],'#e8eef7');cx.fillStyle=c.w;for(let k=8;k<116;k+=10)cx.fillRect(tx_+k,by-32,6,3);
  // flying vehicles
  for(const v of C.cars){const span=W+80;const x=((v.o+G.t*v.v*1.4-off*.6)%span+span)%span-40;poly([x-7,v.y,x-3,v.y-3,x+5,v.y-3,x+8,v.y,x+5,v.y+2,x-5,v.y+2],'#c9d1e0');cx.fillStyle=v.v>0?'#ffb347':'#4fd1c5';cx.fillRect(v.v>0?x-11:x+9,v.y-1,3,2)}
 }
@@ -1005,7 +1007,8 @@ function drawGate(g,camX,wd){
  const cy_=by-58-g.op*70,cxp=x+13;cx.save();cx.translate(cxp,cy_);cx.globalAlpha=1-g.op*.6;
  cx.fillStyle='#262046';cx.beginPath();cx.arc(0,0,34,0,6.283);cx.fill();
  cx.rotate(G.t*(g.open?.2:.03));for(let i=0;i<12;i++){cx.rotate(6.283/12);poly([4,-3,30,-7,31,-1,4,3],i%2?'#dfe7f2':'#b9c3d6')}
- cx.fillStyle=wd.acc;cx.beginPath();cx.arc(0,0,7,0,6.283);cx.fill();cx.restore();cx.globalAlpha=1}
+ cx.fillStyle=wd.acc;cx.beginPath();cx.arc(0,0,7,0,6.283);cx.fill();cx.restore();cx.globalAlpha=1;
+ if(g.open){const a=g.op*(.22+.08*Math.sin(G.t*.15));cx.fillStyle='rgba(79,209,197,'+a+')';cx.fillRect(x-10,by-118,46,118)}}
 function drawMeteor(m,camX){const x=m.x-camX,y=m.y;
  const gr=cx.createLinearGradient(x,y,x-m.vx*10,y-m.vy*10);gr.addColorStop(0,'rgba(255,200,120,.8)');gr.addColorStop(1,'rgba(255,200,120,0)');cx.strokeStyle=gr;cx.lineWidth=5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-m.vx*10,y-m.vy*10);cx.stroke();
  poly([x-7,y-2,x-3,y-7,x+5,y-6,x+8,y+1,x+3,y+7,x-5,y+5],'#8a5a44');poly([x-3,y-7,x+5,y-6,x+1,y-1],'#c98a5e');poly([x+8,y+1,x+3,y+7,x+1,y-1],'#5e3a2e')}
