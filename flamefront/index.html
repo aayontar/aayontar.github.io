@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Flame Front · all issues</title>
+<meta name="description" content="The Flame Front: a free fortnightly one-page paper on what moved in combustion research, with a tested combustion code and PhD/MSc positions abroad.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#111;font:17px/1.5 Newsreader,Georgia,"Times New Roman",serif}
+h1,h2,.k,.btn,.n{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:68%}
+header{background:#d7261e;color:#fff;padding:10px 24px}
+header h1{margin:0;font-size:clamp(44px,9vw,104px);line-height:.88;font-weight:900;text-transform:uppercase}
+header a{color:#fff;font:700 14px Archivo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:24px}
+.k{display:inline-block;background:#111;color:#fff;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px}
+.btn{display:inline-block;background:#d7261e;color:#fff;text-decoration:none;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px}
+ol{list-style:none;padding:0;margin:18px 0}
+li a{display:flex;gap:16px;align-items:baseline;border-top:3px solid #111;padding:12px 4px;color:#111;text-decoration:none}
+li a:hover h2{color:#d7261e}
+.n{color:#d7261e;font-weight:900;font-size:26px;min-width:74px}
+li h2{margin:0;font-size:30px;line-height:1;text-transform:uppercase;font-weight:900}
+li p{margin:4px 0 0;color:#5b5750}
+small{margin-left:auto;color:#5b5750;white-space:nowrap}
+#msg{color:#5b5750}
+@media(max-width:600px){li a{flex-wrap:wrap}small{margin-left:0}}
+</style></head><body>
+<header><a href="../">← aayontar.github.io</a><h1>The Flame Front</h1></header>
+<main>
+ <span class="k">Every 15 days</span>
+ <p>A one-page paper on what moved in combustion research, one tested combustion code, and PhD and MSc positions abroad. Free, and in your inbox if you join.</p>
+ <p><a class="btn" href="../#join">Join for free</a></p>
+ <ol id="ol"></ol>
+ <p id="msg">Loading issues…</p>
+</main>
+<script>
+fetch('issues.json', {cache: 'no-cache'}).then(r => r.json()).then(j => {
+  const ol = document.getElementById('ol');
+  j.issues.forEach(i => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = i.url;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = 'No. ' + i.number;
+    const d = document.createElement('div');
+    const h = document.createElement('h2'); h.textContent = i.headline;
+    const p = document.createElement('p'); p.textContent = i.standfirst;
+    d.append(h, p);
+    const s = document.createElement('small'); s.textContent = i.date;
+    a.append(n, d, s); li.append(a); ol.append(li);
+  });
+  document.getElementById('msg').textContent = j.issues.length ? '' : 'The first issue is on its way.';
+}).catch(() => { document.getElementById('msg').textContent = 'The list could not be loaded. Please try again later.'; });
+</script>
+</body></html>

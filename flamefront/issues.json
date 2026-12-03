@@ -1,0 +1,52 @@
+{
+ "issues": [
+  {
+   "number": 1,
+   "date": "2026-12-03",
+   "headline": "Full load on hydrogen",
+   "kicker": "Hydrogen turbines",
+   "standfirst": "In four weeks, three turbine makers reported engines running on hydrogen at industrial scale. For people who work on lean premixed flames, the hard part is still the flame itself.",
+   "url": "https://aayontar.github.io/flamefront/001/",
+   "code": {
+    "title": "From methane to hydrogen",
+    "file": "ff001_h2_blend_flame.py",
+    "url": "https://aayontar.github.io/flamefront/001/ff001_h2_blend_flame.py",
+    "result": "From 0 to 100% hydrogen in the fuel, S_L rises from 11.6 to 77.8 cm/s (6.7 times) while T_ad rises only from 1666 to 1838 K."
+   },
+   "positions": [
+    {
+     "level": "PhD",
+     "title": "LES of hydrogen-air combustion dynamics and tonal noise in annular combustors (HyNOISE DC3)",
+     "host": "Politecnico di Bari",
+     "country": "Italy",
+     "deadline": "31 Dec 2026",
+     "url": "https://euraxess.ec.europa.eu/jobs/476603"
+    },
+    {
+     "level": "PhD",
+     "title": "Predicting and controlling direct and indirect noise from hydrogen flames (HyNOISE)",
+     "host": "NTNU",
+     "country": "Norway",
+     "deadline": "31 Dec 2026",
+     "url": "https://euraxess.ec.europa.eu/jobs/484194"
+    },
+    {
+     "level": "MASc + PhD",
+     "title": "Turbulent combustion and fire modelling (Dr Cécile Devaud, start 2027)",
+     "host": "University of Waterloo",
+     "country": "Canada",
+     "deadline": "Preferred by 20 Dec 2026, then rolling",
+     "url": "https://www.cfd-online.com/Jobs/showjob.php?record_id=20223"
+    },
+    {
+     "level": "PhD",
+     "title": "Experiments on liquid-fuel combustion and detonation (Dr Jeongwon Kim, start from May 2027) (listing)",
+     "host": "University of South Florida",
+     "country": "USA",
+     "deadline": "Not stated",
+     "url": "https://phdfinder.com/2026/11/24/usa-fully-funded-phd-position-in-combustion-at-usf/"
+    }
+   ]
+  }
+ ]
+}

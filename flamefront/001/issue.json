@@ -1,0 +1,128 @@
+{
+  "number": 1,
+  "date": "2026-12-03",
+  "period": "November 2026 to 3 December 2026",
+  "lead": {
+    "kicker": "Hydrogen turbines",
+    "headline": "Full load on hydrogen",
+    "big": "100%",
+    "big_caption": "hydrogen, full load, in a working paper mill",
+    "standfirst": "In four weeks, three turbine makers reported engines running on hydrogen at industrial scale. For people who work on lean premixed flames, the hard part is still the flame itself.",
+    "body": [
+      "On 6 November, RWE and Kawasaki Heavy Industries commissioned a 34 MW gas turbine at the Emsland power station in Lingen, Germany. It can burn natural gas, hydrogen or any blend of the two, and RWE calls it the largest fully hydrogen-capable turbine in Europe. The hydrogen for the trials comes from electrolysers of the GET H2 Nukleus project.",
+      "On 10 November, at COP31 in Antalya, GE Vernova reported that its LM2500XPRESS aeroderivative package is validated for blends up to 50% hydrogen with dry low emission (DLE) combustion, and that tests of the LM6000VELOX with a single annular combustor confirmed 100% hydrogen capability. The company counts more than 11 million operating hours on hydrogen and hydrogen blends across its fleet.",
+      "In mid-November, Siemens Energy and partners closed the HyCoFlex campaign at the Smurfit Westrock mill in Saillat-sur-Vienne, France: an SGT-400 with high-hydrogen DLE combustion ran a combined heat and power plant on 100% hydrogen up to full load. Critics point out that hydrogen made on site covers only a small share of the turbine's fuel demand, so cost and supply, not combustion, decide what comes next.",
+      "Why it matters for the lab: at the same equivalence ratio, hydrogen speeds up a lean flame far more than it heats it. That gap is behind flashback in DLE burners. This issue's code puts a number on it."
+    ],
+    "sources": [
+      {
+        "label": "RWE, 6 Nov 2026",
+        "url": "https://www.rwe.com/en/press/rwe-generation/2026-11-06-rwe-and-kawasaki-commence-trial-operations-with-34-mw-gas-turbine/"
+      },
+      {
+        "label": "GE Vernova, 10 Nov 2026",
+        "url": "https://www.gevernova.com/news/press-releases/ge-vernova-advances-hydrogen-capabilities-aeroderivative-gas-turbines-new-milestones"
+      },
+      {
+        "label": "Siemens Energy, HyCoFlex",
+        "url": "https://www.siemens-energy.com/global/en/home/press-releases/hycoflex-funded-r-d-project-demonstrates-100--hydrogen-fired-ind.html"
+      },
+      {
+        "label": "CleanTechnica, 19 Nov 2026 (critique)",
+        "url": "https://cleantechnica.com/2026/11/19/hydrogen-turbine-hycoflex-public-grants-industrial-steam/"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Ammonia engines",
+      "headline": "NOx is only half the score",
+      "body": "A review published on 2 December in Frontiers in Energy Research (M. Rajendran, University of Sheffield) gathers work on ammonia dual-fuel compression ignition engines. Its main point: studies that seem to disagree mostly differ in fuel share, combustion phasing, temperature and pressure. NO, NO2, N2O and unburned NH3 come from one shared nitrogen network, so optimising total NOx alone can push the problem into N2O or ammonia slip. Mechanisms remain uncertain for N2O and for NH3 chemistry at high pressure and low temperature.",
+      "source": {
+        "label": "Front. Energy Res. 2026, doi:10.3389/fenrg.2026.1936779",
+        "url": "https://doi.org/10.3389/fenrg.2026.1936779"
+      }
+    },
+    {
+      "kicker": "In case you missed it",
+      "headline": "A small spark of hydrogen",
+      "body": "Researchers at NTNU (Emberson and colleagues) report that a hydrogen-fuelled pre-chamber can ignite ammonia with as little as 7 to 8% hydrogen, if it is delivered the right way. For ships, that means less hydrogen to store or to crack from the ammonia on board.",
+      "source": {
+        "label": "NTNU via EurekAlert!, 29 Oct 2026",
+        "url": "https://www.eurekalert.org/news-releases/1149903"
+      }
+    }
+  ],
+  "scoreboard": [
+    {
+      "value": "34 MW",
+      "label": "RWE and Kawasaki, Lingen: any H2 and natural gas blend"
+    },
+    {
+      "value": "50%",
+      "label": "H2 validated in DLE, GE Vernova LM2500XPRESS"
+    },
+    {
+      "value": "100%",
+      "label": "H2 capability, GE Vernova LM6000VELOX"
+    },
+    {
+      "value": "11 M h",
+      "label": "GE Vernova fleet hours on H2 and blends"
+    },
+    {
+      "value": "7-8%",
+      "label": "H2 needed to ignite NH3 in a pre-chamber, NTNU"
+    }
+  ],
+  "briefs": [
+    {
+      "text": "IFRF ran its Industrial Combustion Training on 25 and 26 November at ENGIE Lab CRIGEN near Paris, with more weight on combustion modelling than earlier editions.",
+      "url": "https://members.combustioninstitute.org/members/calendar/calendar_detail.php?eventid=223827&org_id=CMBI"
+    }
+  ],
+  "code": {
+    "id": "FF001",
+    "title": "From methane to hydrogen",
+    "file": "ff001_h2_blend_flame.py",
+    "figure": "ff001_h2_blend_flame.png",
+    "summary": "Adiabatic flame temperature and laminar burning velocity of lean CH4/H2-air flames (phi = 0.6, 300 K, 1 atm) as hydrogen replaces methane, with Cantera and GRI-Mech 3.0.",
+    "result": "From 0 to 100% hydrogen in the fuel, S_L rises from 11.6 to 77.8 cm/s (6.7 times) while T_ad rises only from 1666 to 1838 K.",
+    "run": "pip install cantera matplotlib\npython ff001_h2_blend_flame.py --selftest\npython ff001_h2_blend_flame.py",
+    "tested": "Tested on 3 Dec 2026 with Cantera 3.2.0 and Python 3.13. Self-test, stoichiometric CH4-air: T_ad = 2225.5 K, S_L = 0.381 m/s (pass). Full run about 2 minutes."
+  },
+  "positions": [
+    {
+      "level": "PhD",
+      "title": "LES of hydrogen-air combustion dynamics and tonal noise in annular combustors (HyNOISE DC3)",
+      "host": "Politecnico di Bari",
+      "country": "Italy",
+      "deadline": "31 Dec 2026",
+      "url": "https://euraxess.ec.europa.eu/jobs/476603"
+    },
+    {
+      "level": "PhD",
+      "title": "Predicting and controlling direct and indirect noise from hydrogen flames (HyNOISE)",
+      "host": "NTNU",
+      "country": "Norway",
+      "deadline": "31 Dec 2026",
+      "url": "https://euraxess.ec.europa.eu/jobs/484194"
+    },
+    {
+      "level": "MASc + PhD",
+      "title": "Turbulent combustion and fire modelling (Dr Cécile Devaud, start 2027)",
+      "host": "University of Waterloo",
+      "country": "Canada",
+      "deadline": "Preferred by 20 Dec 2026, then rolling",
+      "url": "https://www.cfd-online.com/Jobs/showjob.php?record_id=20223"
+    },
+    {
+      "level": "PhD",
+      "title": "Experiments on liquid-fuel combustion and detonation (Dr Jeongwon Kim, start from May 2027) (listing)",
+      "host": "University of South Florida",
+      "country": "USA",
+      "deadline": "Not stated",
+      "url": "https://phdfinder.com/2026/11/24/usa-fully-funded-phd-position-in-combustion-at-usf/"
+    }
+  ]
+}
