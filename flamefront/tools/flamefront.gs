@@ -50,16 +50,29 @@ function norm_(e) { return String(e || '').trim().toLowerCase(); }
 function esc_(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 function members_() {
+  // every address in the Members tab; an unsubscribe counts only until the person signs up again
   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const seen = {};
+  const asDate = c => (c instanceof Date) ? c
+    : (typeof c === 'string' && /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(c) ? new Date(c) : null);
+  const joined = {};   // email -> latest sign-up time found in its rows (or 0 when the row has no date)
   const book = SpreadsheetApp.openById(prop('MEMBERS_SHEET_ID'));
   const tab = book.getSheetByName(prop('MEMBERS_TAB') || 'Members');
   if (!tab) throw new Error('Members tab not found');
-  tab.getDataRange().getValues().forEach(r => r.forEach(c => {
-    const e = norm_(c); if (re.test(e)) seen[e] = 1;
-  }));
-  store_('unsub').getDataRange().getValues().slice(1).forEach(r => delete seen[norm_(r[0])]);
-  return Object.keys(seen);
+  tab.getDataRange().getValues().forEach(r => {
+    let email = null, when = 0;
+    r.forEach(c => {
+      const d = asDate(c);
+      if (d && !isNaN(d)) { if (d.getTime() > when) when = d.getTime(); return; }
+      const e = norm_(c); if (re.test(e)) email = e;
+    });
+    if (email && (joined[email] === undefined || when > joined[email])) joined[email] = when;
+  });
+  const left = {};     // email -> latest unsubscribe time
+  store_('unsub').getDataRange().getValues().slice(1).forEach(r => {
+    const e = norm_(r[0]), t = asDate(r[1]) ? asDate(r[1]).getTime() : 0;
+    if (e && (left[e] === undefined || t > left[e])) left[e] = t;
+  });
+  return Object.keys(joined).filter(e => left[e] === undefined || joined[e] > left[e]);
 }
 function memberId_(email) { return sign_('id:' + norm_(email)); }
 function memberById_(u) { return u ? members_().filter(e => memberId_(e) === u)[0] : undefined; }
