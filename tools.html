@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools: Agent Simit, GTeA, SUSAM and KOR · Ahmet Alper Yontar</title>
+<title>Tools: Agent Simit, GTeA, SUSAM, KOR and TUNGA · Ahmet Alper Yontar</title>
 <style>
   :root { --ink:#14284b; --green:#1f6b3d; --muted:#4a5a75; --line:#d7deea; }
   body { font-family: "Times New Roman", Times, serif; color:var(--ink); max-width:760px; margin:40px auto; padding:0 20px; line-height:1.55; }
@@ -12,6 +12,8 @@
   .card { border:1px solid var(--line); border-radius:10px; padding:18px 22px; margin:16px 0; }
   .card h3 { margin:0 0 .3rem; }
   .btn { display:inline-block; background:var(--green); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:bold; }
+  figure { margin:12px 0 4px; } figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  figcaption { font-size:.9rem; color:var(--muted); margin-top:4px; }
   .muted { color:var(--muted); font-size:.95rem; }
   code { background:#f2f5fa; padding:1px 5px; border-radius:4px; }
 </style>
@@ -44,14 +46,34 @@
   index, fuel flow, flame temperature, burning velocity, ignition delay, NO tendency, direct CO₂,
   blend optimisation within limits and ideal rocket performance, with mechanism-validity labels.</p>
 </div>
+<div class="card">
+  <h3>TUNGA: multi-mechanism combustion reliability engine <span class="muted">· version 0.10.2</span></h3>
+  <p>Asks the same combustion question of several kinetic mechanisms in Cantera and returns one card:
+  each mechanism's answer, the spread between them, whether the question lies inside each mechanism's
+  recorded scope, and the nearest measurements. Covers laminar burning velocity, ignition delay,
+  disagreement maps, 2D model images (Bunsen and flat flames, counterflow, jet, detonation cell),
+  operability (extinction, flashback), turbulent flame speed, TPMS and porous burners, fuel CO₂ and cost
+  items with fuel-switch comparisons, and Gaussian-process surrogates that answer only when they pass a
+  validation gate. Hydrogen, methane, ammonia and their blends.</p>
+  <p>TUNGA runs on your own computer: a Python package with a Claude plugin and a browser window.
+  Mechanisms are not distributed; you use your own mechanism files. Windows installer files are on the
+  Releases page of the repository.</p>
+  <figure>
+    <img src="assets/tunga_switch.png" alt="TUNGA fuel-switch card: natural gas to 70/30 ammonia-hydrogen; CO2 per MJ and per-fuel mechanism ensembles of burning velocity, Wobbe index and flame temperature">
+    <figcaption>Example output (<code>tunga switch</code>): CH₄ → NH₃/H₂ 70/30 in air, φ 1, 300 K, 1 atm,
+    2030 EU-mix electricity for H₂ and NH₃. One dot per mechanism; labels are ratios of medians with the
+    ratio of extremes, not a confidence interval.</figcaption>
+  </figure>
+</div>
 <p><a href="https://claude.ai/artifact/Lfg3a58ov1etUXXd9nCyR8">User guide</a>: what each tool needs,
-what it does and what you get back, with examples.</p>
+what it does and what you get back, with examples. For TUNGA, see the README in its repository.</p>
 
 <h2>How to get access</h2>
 <ol>
   <li>Sign in to GitHub (a free account is enough).</li>
   <li>Fill in the short form: name, institution, position, country, tool(s), intended use.</li>
-  <li>Accept the invitation to the private repository; the Claude plugin is on its Releases page.</li>
+  <li>Accept the invitation to the private repository; the Claude plugin (and, for TUNGA, the Windows
+  installer files and the source) is on its Releases page.</li>
 </ol>
 <p><a class="btn" href="https://github.com/aayontar/tools-access/issues/new?template=access-request.yml">Register for access</a></p>
 <p class="muted">The request is public on GitHub: do not enter an e-mail address or other private data.
