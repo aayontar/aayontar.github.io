@@ -47,14 +47,16 @@
   blend optimisation within limits and ideal rocket performance, with mechanism-validity labels.</p>
 </div>
 <div class="card">
-  <h3>TUNGA: multi-mechanism combustion reliability engine <span class="muted">· version 1.2.0</span></h3>
+  <h3>TUNGA: multi-mechanism combustion reliability engine <span class="muted">· version 1.3.0</span></h3>
   <p>Asks the same combustion question of several kinetic mechanisms in Cantera and returns one card:
   each mechanism's answer, the spread between them, whether the question lies inside each mechanism's
   recorded scope, and the nearest measurements. Covers laminar burning velocity, ignition delay,
   disagreement maps, 2D model images (Bunsen and flat flames, counterflow, jet, detonation cell),
   operability (extinction, flashback), turbulent flame speed, TPMS and porous burners, fuel CO₂ and cost
   items with fuel-switch comparisons, and Gaussian-process surrogates that answer only when they pass a
-  validation gate. Hydrogen, methane, ammonia and their blends.</p>
+  validation gate. Since 1.3: PSR S curves, a gas-turbine combustor reactor network (NOx, CO at 15 % O₂,
+  blow-out margin) and a recuperated micro-gas-turbine cycle. Hydrogen, methane, ammonia and their blends;
+  Jet A and alcohol-to-jet SAF through HyChem and CRECK mechanisms you obtain yourself.</p>
   <p>TUNGA runs on your own computer: a Python package with a Claude plugin and a browser window.
   Mechanisms are not distributed; you use your own mechanism files. Windows installer files are on the
   Releases page of the repository.</p>
