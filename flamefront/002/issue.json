@@ -1,0 +1,148 @@
+{
+  "number": 2,
+  "date": "2026-12-16",
+  "period": "1 December to 16 December 2026",
+  "lead": {
+    "kicker": "Ships and rules",
+    "headline": "NOx gets a rule, N2O waits",
+    "big": "2028",
+    "big_caption": "the year ammonia engines get a formal route to a NOx certificate",
+    "standfirst": "The IMO has changed its NOx code so that engines burning carbon-free fuels can be certified. The gas that could undo ammonia's climate case, N2O, is still at the evidence-gathering stage.",
+    "body": [
+      "The IMO's environment committee met in London from 30 November to 4 December (MEPC 85) and adopted amendments to the NOx Technical Code 2008. They cover engines that run on fuels without carbon, such as ammonia or hydrogen, and on mixtures with carbon fuels. They enter into force on 1 July 2028; DNV notes that flag administrations may accept them earlier.",
+      "The old code had a combustion problem. Its carbon-balance method follows the carbon from fuel to exhaust, and an ammonia flame has none to follow. ABS gives this limit as the reason for the change.",
+      "The wider climate rules are slower. The Net-Zero Framework was not adopted; the new target is October 2027. On methane and N2O, the committee sent measurement questions to a correspondence group and invited states to gather evidence. How much N2O matters is disputed. A review that environmental groups sent to the IMO in January 2025 put the break-even with marine gas oil, counting fuel burning only, at 0.0051 g of N2O per g of ammonia and found no measured data from two-stroke marine engines. Engine maker WinGD now reports only 1 to 2.5 ppm of N2O from its two-stroke ammonia engine, before any aftertreatment.",
+      "Why it matters for the lab: by our arithmetic, the break-even is about 236 ppm in wet exhaust at twice the stoichiometric air, far above WinGD's figure. But N2O depends strongly on gas temperature, and this issue's code shows where it survives."
+    ],
+    "sources": [
+      {
+        "label": "DNV, 4 Dec 2026",
+        "url": "https://www.dnv.com/news/2026/imo-mepc-85-outline-for-an-adjusted-ghg-framework/"
+      },
+      {
+        "label": "Lloyd's Register, MEPC 85 summary",
+        "url": "https://www.lr.org/en/knowledge/regulatory-updates/imo-meetings-and-future-legislation/mepc-85-summary-report/"
+      },
+      {
+        "label": "ABS, MEPC 85 brief",
+        "url": "https://ww2.eagle.org/content/dam/eagle/regulatory-news/2026/MEPC-85-Brief-1.pdf"
+      },
+      {
+        "label": "DieselNet, 9 Dec 2026",
+        "url": "https://dieselnet.com/news/2026/12imo.php"
+      },
+      {
+        "label": "MEPC 83/7/23, N2O review (critique)",
+        "url": "https://cleanshipping.org/wp-content/uploads/2025/02/MEPC-83-7-23-Review-of-current-literature-on-tank-to-wake-nitrous-oxide-emissions-fromammonia-fueled-en.-Pacific-Environment-CSC.pdf"
+      },
+      {
+        "label": "WinGD, ammonia FAQ",
+        "url": "https://wingd.com/media/2gyl3j0v/wingd-ammonia-faq-booklet.pdf"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "Kinetics",
+      "headline": "When ammonia flames let go",
+      "body": "How hard can you stretch an ammonia-methane flame before it goes out? Li, Wang and Chen (Energies, 15 December) tested four published mechanisms against literature data for counterflow flames, and all four missed by a clear margin. Starting from the best one, they adjusted rates that extinction is sensitive to, including H + O2 (+M) and CO + OH. The new version predicts extinction better and still handles flame speed and ignition delay. The authors say gaps remain, for example in CO and N2 profiles, and ask for targeted experiments.",
+      "source": {
+        "label": "Energies 2026, 19(24), 6131 (open access)",
+        "url": "https://www.mdpi.com/1996-1073/19/24/6131"
+      }
+    },
+    {
+      "kicker": "Plasma",
+      "headline": "A flame with a charge",
+      "body": "MIT News profiled Carmen Guerra-Garcia on 6 December. Her group studies flames moving through plasma, where electrons change how the fuel burns. High-speed images show the flame wrinkling and speeding up. If the effect can be measured and controlled, it could widen the range in which engines burn steadily and help with difficult fuels such as ammonia and hydrogen. The profile gives no emission or efficiency figures, so treat it as a direction of research and not as a result.",
+      "source": {
+        "label": "MIT News, 6 Dec 2026",
+        "url": "https://news.mit.edu/2026/carmen-guerra-garcia-exploring-physics-electrified-gases-1206"
+      }
+    }
+  ],
+  "scoreboard": [
+    {
+      "value": "2028",
+      "label": "NOx code changes for carbon-free fuels enter into force (1 July)"
+    },
+    {
+      "value": "0.0051",
+      "label": "g N2O per g NH3 that cancels the CO2 gain over marine gas oil, fuel burning only (MEPC 83/7/23)"
+    },
+    {
+      "value": "273",
+      "label": "times CO2: warming effect of N2O per kg used in that review (IPCC AR6)"
+    },
+    {
+      "value": "2.5 ppm",
+      "label": "highest engine-out N2O that WinGD reports for its ammonia engine"
+    },
+    {
+      "value": "40",
+      "label": "WinGD ammonia engines secured by June 2026, says the company"
+    }
+  ],
+  "briefs": [
+    {
+      "text": "Detonation and reactive systems: ICDERS 2027 takes place in La Rochelle, France, on 18 to 23 July 2027. Abstracts and papers are due by 29 January 2027.",
+      "url": "https://www.icders2027.com/"
+    },
+    {
+      "text": "Numerical combustion: ICNC 2027 takes place in Banff, Canada, on 1 to 4 June 2027. Abstracts are due by 31 January 2027.",
+      "url": "https://icnc2027.com/"
+    }
+  ],
+  "code": {
+    "id": "FF002",
+    "title": "The N2O window",
+    "file": "ff002_n2o_window.py",
+    "figure": "ff002_n2o_window.png",
+    "summary": "N2O, NO and unburned NH3 from a lean ammonia-air stirred reactor (phi = 0.5, 10 ms, 1 and 50 atm) between 1000 and 2200 K, compared with the N2O level that cancels the CO2 gain over marine gas oil. Cantera with the Alzueta et al. (2023) mechanism. An idealised reactor, not an engine model.",
+    "result": "At 50 atm, N2O stays above the break-even between about 1150 and 1730 K and peaks at 6.2 times that level near 1350 K. Hotter gas destroys N2O, but NO rises from 0.002 to 0.071 g per g of NH3 between 1300 and 2000 K.",
+    "run": "pip install \"cantera>=3.2\" matplotlib\npython ff002_n2o_window.py --selftest\npython ff002_n2o_window.py",
+    "tested": "Tested on 16 Dec 2026 with Cantera 3.2.0 and Python 3.13. Self-test: break-even 0.00512 g/g against the published 0.0051, nitrogen conserved, long-time NO equal to equilibrium NO within 2% (pass). Full run about 15 seconds."
+  },
+  "positions": [
+    {
+      "level": "PhD",
+      "title": "Controlled turbulence-acoustic interactions in hydrogen flames (HyNOISE), last call (listing)",
+      "host": "NTNU",
+      "country": "Norway",
+      "deadline": "31 Dec 2026",
+      "url": "https://portal.oproma.de/jobs/phd-candidate-in-controlled-turbulence-acoustic-interactions-in-hydrogen-flames-ID-14864817"
+    },
+    {
+      "level": "PhD",
+      "title": "Plasma-assisted control of combustion instabilities",
+      "host": "University of Southampton",
+      "country": "UK",
+      "deadline": "28 Feb 2027",
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/plasma-assisted-control-of-combustion-instabilities"
+    },
+    {
+      "level": "PhD",
+      "title": "Atomistically-informed modelling of multiphase detonation (EPSRC studentship; limited international places, may close early) (listing)",
+      "host": "University of Cambridge",
+      "country": "UK",
+      "deadline": "15 Mar 2027",
+      "url": "https://www.cambridgenetwork.co.uk/jobs/epsrc-dla-studentship-atomistically-informed-modelling-multiphase-detonation"
+    },
+    {
+      "level": "PhD",
+      "title": "Investigation of thermoacoustic instabilities of hydrogen flames (funding awarded on a rolling basis)",
+      "host": "University of Southampton",
+      "country": "UK",
+      "deadline": "31 Jul 2027",
+      "url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/investigation-of-thermoacoustic-instabilities-of-hydrogen"
+    },
+    {
+      "level": "PhD",
+      "title": "Fundamental combustion chemistry of hydrogen and ammonia fuel blends (funding not stated in the advert)",
+      "host": "University of Sheffield",
+      "country": "UK",
+      "deadline": "Not stated",
+      "url": "https://www.sheffield.ac.uk/energy2050/study/phd-opportunities/fundamental-combustion-chemistry-hydrogen-and-ammonia-fuel-blends"
+    }
+  ]
+}

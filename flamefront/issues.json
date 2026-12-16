@@ -1,6 +1,62 @@
 {
  "issues": [
   {
+   "number": 2,
+   "date": "2026-12-16",
+   "headline": "NOx gets a rule, N2O waits",
+   "kicker": "Ships and rules",
+   "standfirst": "The IMO has changed its NOx code so that engines burning carbon-free fuels can be certified. The gas that could undo ammonia's climate case, N2O, is still at the evidence-gathering stage.",
+   "url": "https://aayontar.github.io/flamefront/002/",
+   "code": {
+    "title": "The N2O window",
+    "file": "ff002_n2o_window.py",
+    "url": "https://aayontar.github.io/flamefront/002/ff002_n2o_window.py",
+    "result": "At 50 atm, N2O stays above the break-even between about 1150 and 1730 K and peaks at 6.2 times that level near 1350 K. Hotter gas destroys N2O, but NO rises from 0.002 to 0.071 g per g of NH3 between 1300 and 2000 K."
+   },
+   "positions": [
+    {
+     "level": "PhD",
+     "title": "Controlled turbulence-acoustic interactions in hydrogen flames (HyNOISE), last call (listing)",
+     "host": "NTNU",
+     "country": "Norway",
+     "deadline": "31 Dec 2026",
+     "url": "https://portal.oproma.de/jobs/phd-candidate-in-controlled-turbulence-acoustic-interactions-in-hydrogen-flames-ID-14864817"
+    },
+    {
+     "level": "PhD",
+     "title": "Plasma-assisted control of combustion instabilities",
+     "host": "University of Southampton",
+     "country": "UK",
+     "deadline": "28 Feb 2027",
+     "url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/plasma-assisted-control-of-combustion-instabilities"
+    },
+    {
+     "level": "PhD",
+     "title": "Atomistically-informed modelling of multiphase detonation (EPSRC studentship; limited international places, may close early) (listing)",
+     "host": "University of Cambridge",
+     "country": "UK",
+     "deadline": "15 Mar 2027",
+     "url": "https://www.cambridgenetwork.co.uk/jobs/epsrc-dla-studentship-atomistically-informed-modelling-multiphase-detonation"
+    },
+    {
+     "level": "PhD",
+     "title": "Investigation of thermoacoustic instabilities of hydrogen flames (funding awarded on a rolling basis)",
+     "host": "University of Southampton",
+     "country": "UK",
+     "deadline": "31 Jul 2027",
+     "url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/investigation-of-thermoacoustic-instabilities-of-hydrogen"
+    },
+    {
+     "level": "PhD",
+     "title": "Fundamental combustion chemistry of hydrogen and ammonia fuel blends (funding not stated in the advert)",
+     "host": "University of Sheffield",
+     "country": "UK",
+     "deadline": "Not stated",
+     "url": "https://www.sheffield.ac.uk/energy2050/study/phd-opportunities/fundamental-combustion-chemistry-hydrogen-and-ammonia-fuel-blends"
+    }
+   ]
+  },
+  {
    "number": 1,
    "date": "2026-12-03",
    "headline": "Full load on hydrogen",
